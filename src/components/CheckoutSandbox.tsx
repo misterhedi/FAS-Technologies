@@ -11,7 +11,13 @@ import {
   Receipt,
   ShieldCheck,
   Building,
-  Smartphone
+  Smartphone,
+  Globe,
+  Cpu,
+  HardDrive,
+  Server,
+  Wifi,
+  Terminal
 } from "lucide-react";
 
 interface CartItem {
@@ -40,6 +46,15 @@ export default function CheckoutSandbox({ lang, cart, onSuccess, onBackToStore }
   const [showSandbox, setShowSandbox] = useState(false);
   const [sandboxStatus, setSandboxStatus] = useState<"pending" | "authorizing" | "success">("pending");
   const [createdOrder, setCreatedOrder] = useState<any>(null);
+  const [toasts, setToasts] = useState<{ id: string; title: string; desc: string }[]>([]);
+
+  const addToast = (title: string, desc: string) => {
+    const id = Math.random().toString(36).substr(2, 9);
+    setToasts((prev) => [...prev, { id, title, desc }]);
+    setTimeout(() => {
+      setToasts((prev) => prev.filter((t) => t.id !== id));
+    }, 5000);
+  };
 
   React.useEffect(() => {
     const fetchSettings = async () => {
@@ -131,6 +146,38 @@ export default function CheckoutSandbox({ lang, cart, onSuccess, onBackToStore }
         setTimeout(() => {
           setSandboxStatus("success");
           setCreatedOrder(data.order);
+
+          const hasDomain = cart.some(item => item.id.toLowerCase().includes("domain"));
+          const hasHosting = cart.some(item => 
+            item.id.toLowerCase().includes("hosting") || 
+            item.id.toLowerCase().includes("vps") || 
+            item.id.toLowerCase().includes("cpanel")
+          );
+
+          if (hasDomain) {
+            addToast(
+              lang === "id" ? "✓ Registrasi Domain Sukses!" : "✓ Domain Registered!",
+              lang === "id" 
+                ? "Domain Anda telah berhasil dipesan dan dikoneksikan ke nameserver kami."
+                : "Your domain has been successfully registered and propagated to our nameservers."
+            );
+          }
+          if (hasHosting) {
+            addToast(
+              lang === "id" ? "✓ Server Cloud Hosting Aktif!" : "✓ Hosting Service Active!",
+              lang === "id"
+                ? "Layanan hosting Anda telah siap digunakan dengan setup panel instan."
+                : "Your web hosting slot has been provisioned. Admin logins sent."
+            );
+          }
+          if (!hasDomain && !hasHosting) {
+            addToast(
+              lang === "id" ? "✓ Transaksi Berhasil!" : "✓ Purchase Completed!",
+              lang === "id" 
+                ? "Terima kasih atas pesanan Anda di PT Fas Technology Solutions." 
+                : "Thank you for shopping with PT Fas Technology Solutions."
+            );
+          }
         }, 2000);
       }
     } catch (err) {
@@ -381,7 +428,7 @@ export default function CheckoutSandbox({ lang, cart, onSuccess, onBackToStore }
                 <div className="flex items-center gap-2">
                   <ShieldCheck className="w-5 h-5 text-brand-accent" />
                   <span className="font-mono text-xs uppercase tracking-wider font-extrabold text-brand-accent">
-                    FAS PAY GATEWAY &middot; SANDBOX
+                    Fas Pay Gateway &middot; SANDBOX
                   </span>
                 </div>
                 <div className="px-2 py-0.5 rounded bg-amber-500 text-[9px] uppercase font-bold text-white tracking-widest">
@@ -467,9 +514,97 @@ export default function CheckoutSandbox({ lang, cart, onSuccess, onBackToStore }
                             {lang === "id" ? "PEMBAYARAN SUKSES!" : "PAYMENT COMPLETED!"}
                           </h4>
                           <p className="text-xs text-gray-500">
-                            {lang === "id" ? "Kunci lisensi otomatis terbuat!" : "License keys generated successfully!"}
+                            {lang === "id" ? "Layanan Anda telah berhasil diaktifkan!" : "Your services have been successfully activated!"}
                           </p>
                         </div>
+
+                        {/* Domain & Hosting Active Service Summary */}
+                        {(() => {
+                          const domainAndHostingItems = cart.filter(item => 
+                            item.id.toLowerCase().includes("domain") || 
+                            item.id.toLowerCase().includes("hosting") || 
+                            item.id.toLowerCase().includes("vps") || 
+                            item.id.toLowerCase().includes("cpanel")
+                          );
+
+                          if (domainAndHostingItems.length === 0) return null;
+
+                          return (
+                            <div className="bg-emerald-50/50 border border-emerald-100 rounded-2xl p-4.5 space-y-4 text-left">
+                              <div className="flex items-center gap-2 text-xs font-mono text-emerald-800 font-bold">
+                                <Sparkles className="w-4 h-4 text-emerald-600 animate-pulse" />
+                                <span>{lang === "id" ? "Layanan Cloud Aktif" : "Active Cloud Services"}:</span>
+                              </div>
+                              
+                              <div className="space-y-3">
+                                {domainAndHostingItems.map((item) => {
+                                  const isDomain = item.id.toLowerCase().includes("domain");
+                                  const isVps = item.id.toLowerCase().includes("vps");
+                                  const isCpanel = item.id.toLowerCase().includes("cpanel");
+                                  
+                                  // Specs resolution
+                                  let specs: { label: string; val: string }[] = [];
+                                  if (isDomain) {
+                                    specs = [
+                                      { label: lang === "id" ? "Nameserver 1" : "Nameserver 1", val: "ns1.fastechnology.net" },
+                                      { label: lang === "id" ? "Nameserver 2" : "Nameserver 2", val: "ns2.fastechnology.net" },
+                                      { label: lang === "id" ? "Status Registrar" : "Registrar Status", val: "Active (Linked)" }
+                                    ];
+                                  } else if (isVps) {
+                                    const isPro = item.id.toLowerCase().includes("pro");
+                                    specs = [
+                                      { label: "vCPU", val: isPro ? "2 Cores" : "1 Core" },
+                                      { label: "RAM", val: isPro ? "4 GB DDR4" : "2 GB DDR4" },
+                                      { label: "Storage", val: isPro ? "80 GB NVMe" : "40 GB NVMe" },
+                                      { label: "IPv4 Address", val: "103.145.22." + (10 + Math.floor(Math.random() * 200)) }
+                                    ];
+                                  } else if (isCpanel) {
+                                    const isAgency = item.id.toLowerCase().includes("agency");
+                                    specs = [
+                                      { label: "Control Panel", val: "cPanel & WHM Admin" },
+                                      { label: lang === "id" ? "Limit Akun" : "Account Limit", val: isAgency ? "50 Accounts" : "5 Accounts" },
+                                      { label: "Storage", val: isAgency ? "100 GB NVMe" : "10 GB NVMe" },
+                                      { label: lang === "id" ? "Link Login Panel" : "Panel Login Link", val: "https://cpanel.fastechnology.net:2083" }
+                                    ];
+                                  } else {
+                                    // standard cloud hosting
+                                    const isEnterprise = item.id.toLowerCase().includes("enterprise");
+                                    const isBusiness = item.id.toLowerCase().includes("business");
+                                    specs = [
+                                      { label: "Storage", val: isEnterprise ? "Unlimited NVMe" : isBusiness ? "10 GB NVMe" : "2 GB SSD" },
+                                      { label: "Database", val: isEnterprise ? "Dedicated PG" : isBusiness ? "Unlimited MySQL" : "MySQL (1)" },
+                                      { label: "Bandwidth", val: "Unlimited" },
+                                      { label: "Control Panel", val: "Fas Control Center" }
+                                    ];
+                                  }
+
+                                  return (
+                                    <div key={item.id} className="bg-white border border-emerald-100/70 p-3 rounded-xl space-y-2 shadow-xs">
+                                      <div className="flex items-center justify-between">
+                                        <span className="text-xs font-black text-brand-dark flex items-center gap-1.5">
+                                          {isDomain ? <Globe className="w-3.5 h-3.5 text-blue-500" /> : <Server className="w-3.5 h-3.5 text-brand-accent" />}
+                                          {lang === "id" ? item.name.id : item.name.en}
+                                        </span>
+                                        <span className="bg-emerald-100 text-emerald-800 text-[9px] font-mono px-1.5 py-0.5 rounded font-extrabold uppercase">
+                                          Active
+                                        </span>
+                                      </div>
+
+                                      <div className="grid grid-cols-2 gap-x-3 gap-y-1.5 pt-1.5 border-t border-gray-50 text-[10px]">
+                                        {specs.map((spec, sIdx) => (
+                                          <div key={sIdx} className="flex flex-col">
+                                            <span className="text-gray-400 font-semibold">{spec.label}</span>
+                                            <span className="text-brand-dark font-mono font-bold truncate">{spec.val}</span>
+                                          </div>
+                                        ))}
+                                      </div>
+                                    </div>
+                                  );
+                                })}
+                              </div>
+                            </div>
+                          );
+                        })()}
 
                         {/* Display License and files if software available */}
                         {createdOrder.licenses && createdOrder.licenses.length > 0 && (
@@ -513,6 +648,26 @@ export default function CheckoutSandbox({ lang, cart, onSuccess, onBackToStore }
           </div>
         )}
       </AnimatePresence>
+      {/* Toast Notification Container */}
+      <div className="fixed top-5 right-5 z-[9999] pointer-events-none space-y-3 max-w-sm w-full">
+        <AnimatePresence>
+          {toasts.map((toast) => (
+            <motion.div
+              key={toast.id}
+              initial={{ opacity: 0, y: -20, scale: 0.9 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.85, transition: { duration: 0.2 } }}
+              className="pointer-events-auto bg-white border-l-4 border-emerald-500 rounded-xl p-4 shadow-xl border border-gray-100 flex gap-3 items-start"
+            >
+              <CheckCircle className="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" />
+              <div className="space-y-1 text-left">
+                <h5 className="text-xs font-extrabold text-brand-dark">{toast.title}</h5>
+                <p className="text-[11px] text-gray-500 leading-normal">{toast.desc}</p>
+              </div>
+            </motion.div>
+          ))}
+        </AnimatePresence>
+      </div>
     </div>
   );
 }

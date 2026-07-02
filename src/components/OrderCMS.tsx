@@ -79,12 +79,12 @@ export default function OrderCMS({ lang }: OrderCMSProps) {
     doc.setFont("helvetica", "bold");
     doc.setFontSize(20);
     doc.setTextColor(255, 255, 255);
-    doc.text("PT FAS TECHNOLOGIES", 15, 18);
+    doc.text("PT FAS TECHNOLOGY SOLUTIONS", 15, 18);
 
     doc.setFont("helvetica", "normal");
     doc.setFontSize(8);
     doc.setTextColor(203, 213, 225);
-    doc.text("Graha FAS, Lantai 18, Menara FAS, Sudirman, Jakarta", 15, 24);
+    doc.text("Graha Fas, Lantai 18, Menara Fas, Sudirman, Jakarta", 15, 24);
     doc.text("Email: finance@fastechnologies.id | Tel: +62 21 8890 1294", 15, 28);
     doc.text("Website: https://fastechnologies.id", 15, 32);
 
@@ -202,7 +202,7 @@ export default function OrderCMS({ lang }: OrderCMSProps) {
     doc.setFontSize(7.5);
     doc.setTextColor(grayColor[0], grayColor[1], grayColor[2]);
     doc.text("Syarat & Ketentuan / Terms & Conditions:", 15, currentY);
-    doc.text("1. Bukti pembayaran ini sah dan diproses secara otomatis oleh sistem keuangan PT FAS Technologies.", 15, currentY + 4);
+    doc.text("1. Bukti pembayaran ini sah dan diproses secara otomatis oleh sistem keuangan PT Fas Technology Solutions.", 15, currentY + 4);
     doc.text("2. Simpan lisensi software Anda dengan aman. Hubungi support@fastechnologies.id untuk bantuan teknis.", 15, currentY + 8);
 
     // Stamp / Signature Block
@@ -219,13 +219,13 @@ export default function OrderCMS({ lang }: OrderCMSProps) {
     doc.setFont("helvetica", "bolditalic");
     doc.setFontSize(8);
     doc.setTextColor(statusColor[0], statusColor[1], statusColor[2]);
-    doc.text("PT FAS TECHNOLOGIES", 152.5, currentY + 8);
+    doc.text("PT FAS TECHNOLOGY SOLUTIONS", 152.5, currentY + 8);
     doc.text(order.status === "Paid" || order.status === "Completed" ? "PAID & VERIFIED" : "PENDING ORDER", 153.5, currentY + 11.5);
 
     doc.setFont("helvetica", "normal");
     doc.setFontSize(8);
     doc.setTextColor(primaryColor[0], primaryColor[1], primaryColor[2]);
-    doc.text("FAS Finance Department", 150, currentY + 20);
+    doc.text("Fas Finance Department", 150, currentY + 20);
 
     // Save the document
     doc.save(`invoice_fas_${order.order_number}.pdf`);

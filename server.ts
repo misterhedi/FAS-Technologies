@@ -10,7 +10,7 @@ const PORT = 3000;
 app.use(express.json());
 
 // ==========================================
-// PT FAS CYBERSECURITY DEFENSE SYSTEMS
+// PT Fas Technology Solutions CYBERSECURITY DEFENSE SYSTEMS
 // ==========================================
 
 // In-memory security logs
@@ -76,7 +76,7 @@ app.use((req, res, next) => {
   if (securityConfig.ipBlocklist.includes(ipStr)) {
     return res.status(403).json({
       success: false,
-      message: `IP Anda (${ipStr}) diblokir oleh Firewall PT FAS Technologies karena aktivitas mencurigakan. / Your IP is blocklisted.`
+      message: `IP Anda (${ipStr}) diblokir oleh Firewall PT Fas Technology Solutions karena aktivitas mencurigakan. / Your IP is blocklisted.`
     });
   }
 
@@ -175,7 +175,7 @@ app.use((req, res, next) => {
     if (inspectObject(req.body, "body") || inspectObject(req.query, "query") || inspectObject(req.params, "params")) {
       return res.status(400).json({
         success: false,
-        message: "Aktivitas berbahaya terdeteksi oleh Web Application Firewall (WAF) PT FAS Technologies! Permintaan diblokir demi keamanan sistem. / Request blocked by WAF."
+        message: "Aktivitas berbahaya terdeteksi oleh Web Application Firewall (WAF) PT Fas Technology Solutions! Permintaan diblokir demi keamanan sistem. / Request blocked by WAF."
       });
     }
   }
@@ -962,6 +962,171 @@ app.delete("/api/hero-slides/:id", (req, res) => {
   }
 });
 
+// Careers & Applications Endpoints
+app.get("/api/jobs", (req, res) => {
+  const store = db.get();
+  if (!store.jobs) {
+    store.jobs = [];
+  }
+  const clientRole = req.headers["x-user-role"];
+  if (clientRole && clientRole !== "Customer") {
+    return res.json(store.jobs);
+  } else {
+    return res.json(store.jobs.filter(j => j.active));
+  }
+});
+
+app.post("/api/jobs", (req, res) => {
+  const store = db.get();
+  if (!store.jobs) store.jobs = [];
+  
+  const newJob = {
+    id: `job-${Date.now()}`,
+    title: req.body.title || { id: "Posisi Baru", en: "New Position" },
+    department: req.body.department || { id: "Teknologi", en: "Technology" },
+    division: req.body.division || "Core Engineering",
+    location: req.body.location || { id: "Jakarta Selatan (Hybrid)", en: "South Jakarta (Hybrid)" },
+    type: req.body.type || "Full-time",
+    experience: req.body.experience || { id: "Minimal 2 Tahun", en: "Minimum 2 Years" },
+    salary: req.body.salary || { id: "Kompetitif", en: "Competitive" },
+    description: req.body.description || { id: "", en: "" },
+    requirements: req.body.requirements || { id: [], en: [] },
+    responsibilities: req.body.responsibilities || { id: [], en: [] },
+    active: req.body.active !== undefined ? req.body.active : true,
+    created_at: new Date().toISOString()
+  };
+  
+  store.jobs.unshift(newJob);
+  db.save();
+  
+  addActivityLog(
+    req, 
+    "Tambah Lowongan Karir", 
+    `Membuka lowongan karir baru untuk posisi '${newJob.title.id}' di divisi ${newJob.division}.`, 
+    "success"
+  );
+  
+  res.json({ success: true, job: newJob });
+});
+
+app.put("/api/jobs/:id", (req, res) => {
+  const store = db.get();
+  if (!store.jobs) store.jobs = [];
+  
+  const idx = store.jobs.findIndex(j => j.id === req.params.id);
+  if (idx !== -1) {
+    store.jobs[idx] = { ...store.jobs[idx], ...req.body };
+    db.save();
+    
+    addActivityLog(
+      req, 
+      "Ubah Lowongan Karir", 
+      `Memperbarui rincian lowongan karir '${store.jobs[idx].title.id}' [ID: ${req.params.id}]`, 
+      "info"
+    );
+    
+    res.json({ success: true, job: store.jobs[idx] });
+  } else {
+    res.status(404).json({ message: "Lowongan tidak ditemukan" });
+  }
+});
+
+app.delete("/api/jobs/:id", (req, res) => {
+  const store = db.get();
+  if (!store.jobs) store.jobs = [];
+  
+  const idx = store.jobs.findIndex(j => j.id === req.params.id);
+  if (idx !== -1) {
+    const job = store.jobs[idx];
+    store.jobs.splice(idx, 1);
+    db.save();
+    
+    addActivityLog(
+      req, 
+      "Hapus Lowongan Karir", 
+      `Menghapus lowongan karir '${job.title.id}' [ID: ${req.params.id}]`, 
+      "danger"
+    );
+    
+    res.json({ success: true });
+  } else {
+    res.status(404).json({ message: "Lowongan tidak ditemukan" });
+  }
+});
+
+app.get("/api/applications", (req, res) => {
+  const store = db.get();
+  if (!store.applications) {
+    store.applications = [];
+  }
+  res.json(store.applications);
+});
+
+app.post("/api/applications", (req, res) => {
+  const store = db.get();
+  if (!store.applications) store.applications = [];
+  
+  const newApp = {
+    id: `app-${Date.now()}-${Math.floor(1000 + Math.random() * 9000)}`,
+    job_id: req.body.job_id,
+    job_title: req.body.job_title,
+    name: req.body.name,
+    email: req.body.email,
+    phone: req.body.phone,
+    linkedin_url: req.body.linkedin_url || "",
+    portfolio_url: req.body.portfolio_url || "",
+    cover_letter: req.body.cover_letter,
+    status: "pending" as any,
+    created_at: new Date().toISOString()
+  };
+  
+  store.applications.unshift(newApp);
+  db.save();
+  
+  addActivityLog(
+    req, 
+    "Lamaran Karir Masuk", 
+    `Pendaftaran pelamar baru '${newApp.name}' (${newApp.email}) untuk posisi '${newApp.job_title}'.`, 
+    "success"
+  );
+  
+  res.json({ success: true, application: newApp });
+});
+
+app.get("/api/applications/:id", (req, res) => {
+  const store = db.get();
+  if (!store.applications) store.applications = [];
+  const app = store.applications.find(a => a.id === req.params.id);
+  if (app) {
+    res.json(app);
+  } else {
+    res.status(404).json({ message: "Application not found / Lamaran tidak ditemukan" });
+  }
+});
+
+app.put("/api/applications/:id/status", (req, res) => {
+  const store = db.get();
+  if (!store.applications) store.applications = [];
+  
+  const idx = store.applications.findIndex(a => a.id === req.params.id);
+  if (idx !== -1) {
+    const oldStatus = store.applications[idx].status;
+    store.applications[idx].status = req.body.status as any;
+    db.save();
+    
+    addActivityLog(
+      req, 
+      "Update Status Pelamar", 
+      `Mengubah status pelamar '${store.applications[idx].name}' (${store.applications[idx].job_title}) dari '${oldStatus}' menjadi '${req.body.status}'.`, 
+      "info"
+    );
+    
+    res.json({ success: true, application: store.applications[idx] });
+  } else {
+    res.status(404).json({ message: "Pelamar tidak ditemukan" });
+  }
+});
+
 // Newsletter
 app.get("/api/subscribers", (req, res) => {
   res.json(db.get().subscribers);
@@ -1120,7 +1285,7 @@ app.post("/api/security/simulate-attack", (req, res) => {
     return res.status(400).json({
       success: false,
       detected: true,
-      message: `Aktivitas berbahaya terdeteksi oleh Web Application Firewall (WAF) PT FAS Technologies! Permintaan diblokir demi keamanan sistem. [Type: ${detectedType}]`
+      message: `Aktivitas berbahaya terdeteksi oleh Web Application Firewall (WAF) PT Fas Technology Solutions! Permintaan diblokir demi keamanan sistem. [Type: ${detectedType}]`
     });
   }
 
@@ -1171,7 +1336,7 @@ app.post("/api/security/harden-passwords", (req, res) => {
     addActivityLog(
       req, 
       "Pengamanan Kredensial", 
-      `Mengamankan ${count} akun pengguna default dengan mengubah kata sandi default ke hash signature acak PT FAS.`, 
+      `Mengamankan ${count} akun pengguna default dengan mengubah kata sandi default ke hash signature acak PT Fas Technology Solutions.`, 
       "success"
     );
   }
@@ -1185,7 +1350,7 @@ app.post("/api/db/reset", (req, res) => {
   addActivityLog(
     req, 
     "Reset Database", 
-    "Mengembalikan database PT FAS Technologies ke kondisi pre-seeded pabrik awal.", 
+    "Mengembalikan database PT Fas Technology Solutions ke kondisi pre-seeded pabrik awal.", 
     "danger"
   );
   

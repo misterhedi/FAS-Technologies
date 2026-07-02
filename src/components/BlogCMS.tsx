@@ -203,7 +203,7 @@ export default function BlogCMS({ lang, user }: BlogCMSProps) {
             {lang === "id" ? "Kelola Artikel & Publikasi" : "Manage Articles & Blog Posts"}
           </h3>
           <p className="text-xs text-gray-400">
-            {lang === "id" ? "Buat dan perbarui artikel portal berita PT FAS Technologies." : "Draft and publish company logs and public articles."}
+            {lang === "id" ? "Buat dan perbarui artikel portal berita PT Fas Technology Solutions." : "Draft and publish company logs and public articles."}
           </p>
         </div>
 

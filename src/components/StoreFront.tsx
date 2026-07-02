@@ -130,7 +130,7 @@ export default function StoreFront({ lang, cart, setCart, onGoToCheckout }: Stor
         <div className="text-center space-y-4 max-w-3xl mx-auto">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-100 text-xs font-semibold text-brand-navy">
             <ShoppingBag className="w-3.5 h-3.5 text-brand-accent animate-bounce" />
-            <span>{lang === "id" ? "Layanan & Produk Digital FAS" : "FAS Services & Digital Store"}</span>
+            <span>{lang === "id" ? "Layanan & Produk Digital Fas" : "Fas Services & Digital Store"}</span>
           </div>
           <h1 className="font-display text-4xl sm:text-5xl font-extrabold text-brand-dark tracking-tight">
             {lang === "id" ? "Solusi Bisnis & Transformasi Digital" : "Bespoke Enterprise Solutions"}

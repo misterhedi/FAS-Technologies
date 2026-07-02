@@ -53,8 +53,8 @@ const fallbackFaqs: FaqItem[] = [
     iconName: "Layers",
     category: { id: "Struktur", en: "Structure" },
     question: {
-      id: "Apa perbedaan antara divisi HEDRA dan 4&6 Studio di bawah PT FAS Technologies?",
-      en: "What is the difference between the HEDRA division and 4&6 Studio under PT FAS Technologies?"
+      id: "Apa perbedaan antara divisi HEDRA dan 4&6 Studio di bawah PT Fas Technology Solutions?",
+      en: "What is the difference between the HEDRA division and 4&6 Studio under PT Fas Technology Solutions?"
     },
     answer: {
       id: "HEDRA adalah divisi khusus GovTech yang berfokus penuh pada transformasi digital sektor publik, digitalisasi layanan administrasi pemerintahan, e-government, serta integrasi sistem Satu Data pintar. Sementara itu, 4&6 Studio berfokus pada rekayasa perangkat lunak swasta (Enterprise) dan industri kreatif, seperti pembuatan aplikasi mobile kustom, sistem berbasis kecerdasan buatan (AI), desain UI/UX, serta optimasi cloud infrastructure.",
@@ -67,12 +67,12 @@ const fallbackFaqs: FaqItem[] = [
     iconName: "ShieldCheck",
     category: { id: "Legalitas", en: "Legality" },
     question: {
-      id: "Apakah PT FAS Technologies beroperasi dengan legalitas dan sertifikasi KBLI resmi?",
-      en: "Does PT FAS Technologies operate with official KBLI legality and licensing?"
+      id: "Apakah PT Fas Technology Solutions beroperasi dengan legalitas dan sertifikasi KBLI resmi?",
+      en: "Does PT Fas Technology Solutions operate with official KBLI legality and licensing?"
     },
     answer: {
       id: "Ya, secara legalitas hukum Republik Indonesia kami beroperasi secara penuh di bawah klasifikasi resmi KBLI. Bidang usaha utama kami terdaftar secara resmi di bawah KBLI 62019 (Aktivitas Pemrograman Komputer Lainnya), KBLI 62029 (Aktivitas Konsultasi & Manajemen Fasilitas Komputer), KBLI 62090 (Aktivitas TI & Jasa Komputer Lainnya), KBLI 63111 (Aktivitas Pengolahan Data & Layanan Hosting), dan KBLI 58200 (Penerbitan Peranti Lunak/SaaS) guna menjamin tata kelola hukum yang transparan.",
-      en: "Yes, indeed. PT FAS Technologies is fully incorporated and operates in absolute compliance with the laws of the Republic of Indonesia. Our business sectors are officially registered under official codes, including KBLI 62019 (Other Computer Programming), KBLI 62029 (Other Computer Consultancy), KBLI 62090 (Other IT and Computer Service Activities), KBLI 63111 (Data Processing & Hosting Services), and KBLI 58200 (Software Publishing/SaaS), guaranteeing total legal compliance."
+      en: "Yes, indeed. PT Fas Technology Solutions is fully incorporated and operates in absolute compliance with the laws of the Republic of Indonesia. Our business sectors are officially registered under official codes, including KBLI 62019 (Other Computer Programming), KBLI 62029 (Other Computer Consultancy), KBLI 62090 (Other IT and Computer Service Activities), KBLI 63111 (Data Processing & Hosting Services), and KBLI 58200 (Software Publishing/SaaS), guaranteeing total legal compliance."
     },
     order: 2
   },
@@ -81,8 +81,8 @@ const fallbackFaqs: FaqItem[] = [
     iconName: "Cpu",
     category: { id: "Metodologi", en: "Methodology" },
     question: {
-      id: "Bagaimana metodologi kerja pengembangan sistem yang diterapkan oleh PT FAS Technologies?",
-      en: "What software development methodology does PT FAS Technologies implement?"
+      id: "Bagaimana metodologi kerja pengembangan sistem yang diterapkan oleh PT Fas Technology Solutions?",
+      en: "What software development methodology does PT Fas Technology Solutions implement?"
     },
     answer: {
       id: "Kami menerapkan metodologi Agile Scrum terstruktur yang terbagi dalam 5 tahap: Discovery & Riset komprehensif, Desain UI/UX ergonomis berbasis kebutuhan pengguna, Rekayasa Perangkat Lunak menggunakan kode modular yang aman, Jaminan Kualitas (QA) termasuk uji penetrasi siber, serta Peluncuran sistem terkelola (Cloud/On-Premise) disertai pelatihan staf dan dukungan berkelanjutan.",
@@ -109,8 +109,8 @@ const fallbackFaqs: FaqItem[] = [
     iconName: "Clock",
     category: { id: "Dukungan", en: "Support" },
     question: {
-      id: "Apakah PT FAS Technologies memberikan garansi pemeliharaan sistem purna jual?",
-      en: "Does PT FAS Technologies provide system warranties and post-deployment maintenance?"
+      id: "Apakah PT Fas Technology Solutions memberikan garansi pemeliharaan sistem purna jual?",
+      en: "Does PT Fas Technology Solutions provide system warranties and post-deployment maintenance?"
     },
     answer: {
       id: "Tentu saja. Setiap peluncuran produk dilengkapi dengan jaminan pemeliharaan (maintenance warranty) gratis untuk memantau performa, menstabilkan database, dan menambal bug. Kami juga menawarkan Service Level Agreement (SLA) tambahan untuk pemantauan server cloud 24/7, peningkatan fitur sistem berkala, serta audit berkala untuk mendukung pertumbuhan organisasi Anda tanpa hambatan operasional.",
@@ -215,7 +215,7 @@ export default function FAQ({ lang }: FAQProps) {
           </h2>
           <p className="text-xs sm:text-sm text-gray-500 max-w-xl mx-auto">
             {lang === "id" 
-              ? "Semua jawaban atas kejelasan operasional, keahlian rekayasa siber HEDRA & 4&6 Studio, serta model kerja PT FAS Technologies."
+              ? "Semua jawaban atas kejelasan operasional, keahlian rekayasa siber HEDRA & 4&6 Studio, serta model kerja PT Fas Technology Solutions."
               : "Everything you need to know about our corporate compliance, division workflows, and how we deliver values."
             }
           </p>

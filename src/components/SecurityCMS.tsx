@@ -211,7 +211,7 @@ export default function SecurityCMS({ lang }: SecurityCMSProps) {
     } else if (type === "xss") {
       setSimulatorPayload("<script>alert('System Hacked!')</script>");
     } else {
-      setSimulatorPayload("PT FAS Technologies GovTech smart portal system integration request.");
+      setSimulatorPayload("PT Fas Technology Solutions GovTech smart portal system integration request.");
     }
   };
 
@@ -226,8 +226,8 @@ export default function SecurityCMS({ lang }: SecurityCMSProps) {
           </h3>
           <p className="text-xs text-gray-400">
             {lang === "id" 
-              ? "Pantau, cegah, dan simulasikan proteksi sistem FAS dari serangan siber secara langsung." 
-              : "Monitor, prevent, and simulate FAS defense vectors from modern malicious exploit attempts."}
+              ? "Pantau, cegah, dan simulasikan proteksi sistem Fas dari serangan siber secara langsung." 
+              : "Monitor, prevent, and simulate Fas defense vectors from modern malicious exploit attempts."}
           </p>
         </div>
         <button
@@ -675,7 +675,7 @@ export default function SecurityCMS({ lang }: SecurityCMSProps) {
           </div>
 
           <div className="text-[10px] text-gray-400 font-mono text-center border-t border-slate-100 pt-3 mt-4">
-            PT FAS SecOps // SHA-256 Signature Verification active
+            PT Fas Technology Solutions SecOps // SHA-256 Signature Verification active
           </div>
         </div>
 

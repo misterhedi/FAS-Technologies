@@ -174,8 +174,8 @@ export default function ActivityLogsCMS({ lang }: ActivityLogsCMSProps) {
           </h3>
           <p className="text-xs text-gray-400">
             {lang === "id" 
-              ? "Melacak dan mengaudit seluruh tindakan sensitif administratif PT FAS Technologies demi pertanggungjawaban." 
-              : "Track and audit all sensitive administrative operations across PT FAS Technologies platforms for zero-trust governance."}
+              ? "Melacak dan mengaudit seluruh tindakan sensitif administratif PT Fas Technology Solutions demi pertanggungjawaban." 
+              : "Track and audit all sensitive administrative operations across PT Fas Technology Solutions platforms for zero-trust governance."}
           </p>
         </div>
 
@@ -351,7 +351,7 @@ export default function ActivityLogsCMS({ lang }: ActivityLogsCMSProps) {
           
           <div className="bg-brand-light/35 border-t border-blue-50 px-4 py-3 flex justify-between items-center text-[10px] font-bold text-gray-400 uppercase tracking-wider">
             <span>{filteredLogs.length} {lang === "id" ? "log ditampilkan" : "logs shown"}</span>
-            <span>PT FAS Technologies Security Audit Suite v2.6</span>
+            <span>PT Fas Technology Solutions Security Audit Suite v2.6</span>
           </div>
         </div>
       )}

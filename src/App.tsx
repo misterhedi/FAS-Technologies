@@ -37,6 +37,8 @@ import BlogFront from "./components/BlogFront";
 import StoreFront from "./components/StoreFront";
 import CheckoutSandbox from "./components/CheckoutSandbox";
 import AdminPanel from "./components/AdminPanel";
+import CareersView from "./components/CareersView";
+import HostingHub from "./components/HostingHub";
 
 interface CartItem {
   id: string;
@@ -50,8 +52,8 @@ export default function App() {
   const [lang, setLang] = useState<"id" | "en">("id");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   
-  // View Router State: "profile" | "blog" | "store" | "checkout" | "admin"
-  const [currentView, setCurrentView] = useState<"profile" | "blog" | "store" | "checkout" | "admin">("profile");
+  // View Router State: "profile" | "blog" | "store" | "checkout" | "admin" | "careers" | "hosting"
+  const [currentView, setCurrentView] = useState<"profile" | "blog" | "store" | "checkout" | "admin" | "careers" | "hosting">("profile");
   
   const [activeSection, setActiveSection] = useState("home");
   const [showScrollTop, setShowScrollTop] = useState(false);
@@ -150,10 +152,10 @@ export default function App() {
     if (!formData.name || !formData.message) return;
 
     // WhatsApp Direct Integration
-    const waPhone = "6281234567890"; // PT FAS Technologies Official Whatsapp line
+    const waPhone = "6281234567890"; // PT Fas Technology Solutions Official Whatsapp line
     const introText = lang === "id" 
-      ? `Halo PT FAS Technologies, saya *${formData.name}* (${formData.email || "Tanpa Email"}).`
-      : `Hello PT FAS Technologies, I am *${formData.name}* (${formData.email || "No Email"}).`;
+      ? `Halo PT Fas Technology Solutions, saya *${formData.name}* (${formData.email || "Tanpa Email"}).`
+      : `Hello PT Fas Technology Solutions, I am *${formData.name}* (${formData.email || "No Email"}).`;
     
     const subjectText = formData.subject ? `\n*Subjek:* ${formData.subject}` : "";
     const messageText = `\n*Pesan:* ${formData.message}`;
@@ -181,7 +183,7 @@ export default function App() {
         body: JSON.stringify({ email: emailInput })
       });
       if (res.ok) {
-        alert(lang === "id" ? "Berhasil berlangganan buletin PT FAS Technologies!" : "Successfully subscribed to PT FAS Technologies!");
+        alert(lang === "id" ? "Berhasil berlangganan buletin PT Fas Technology Solutions!" : "Successfully subscribed to PT Fas Technology Solutions!");
         (e.target as HTMLFormElement).reset();
       }
     } catch (err) {
@@ -216,10 +218,10 @@ export default function App() {
             </div>
             <div className="flex flex-col">
               <span className="font-display font-bold text-lg sm:text-xl tracking-tight text-white leading-tight">
-                FAS<span className="text-brand-accent"> Technologies</span>
+                Fas<span className="text-brand-accent"> Technology Solutions</span>
               </span>
               <span className="text-[9px] text-gray-400 tracking-[0.2em] uppercase font-mono leading-none mt-0.5">
-                PT FAS TECHNOLOGIES
+                PT FAS TECHNOLOGY SOLUTIONS
               </span>
             </div>
           </div>
@@ -263,7 +265,31 @@ export default function App() {
               {lang === "id" ? "Layanan & Toko" : "Store & Services"}
             </button>
 
-            {/* 4. CMS Administration Panel */}
+            {/* 4. Careers Tab */}
+            <button
+              onClick={() => { setCurrentView("careers"); window.scrollTo({ top: 0, behavior: "smooth" }); }}
+              className={`px-3.5 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all duration-300 cursor-pointer ${
+                currentView === "careers"
+                  ? "text-brand-accent bg-brand-navy/80 border border-brand-accent/20 shadow-sm"
+                  : "text-gray-300 hover:text-white hover:bg-brand-navy/40"
+              }`}
+            >
+              {lang === "id" ? "Karir" : "Careers"}
+            </button>
+
+            {/* 4.5. Fas Hosting Hub Tab */}
+            <button
+              onClick={() => { setCurrentView("hosting"); window.scrollTo({ top: 0, behavior: "smooth" }); }}
+              className={`px-3.5 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all duration-300 cursor-pointer ${
+                currentView === "hosting"
+                  ? "text-brand-accent bg-brand-navy/80 border border-brand-accent/20 shadow-sm"
+                  : "text-gray-300 hover:text-white hover:bg-brand-navy/40"
+              }`}
+            >
+              {lang === "id" ? "Pesan Hosting & Domain" : "Order Hosting & Domain"}
+            </button>
+
+            {/* 5. CMS Administration Panel */}
             <button
               onClick={() => { setCurrentView("admin"); window.scrollTo({ top: 0, behavior: "smooth" }); }}
               className={`px-3.5 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all duration-300 flex items-center gap-1.5 cursor-pointer ${
@@ -346,6 +372,18 @@ export default function App() {
                 className={`w-full text-left px-4 py-3 rounded-xl text-sm font-bold ${currentView === "store" ? "text-brand-accent bg-brand-navy" : "text-gray-300"}`}
               >
                 {lang === "id" ? "LAYANAN & TOKO DIGITAL" : "STORE & ADVISORY CATALOG"}
+              </button>
+              <button
+                onClick={() => { setCurrentView("careers"); setMobileMenuOpen(false); }}
+                className={`w-full text-left px-4 py-3 rounded-xl text-sm font-bold ${currentView === "careers" ? "text-brand-accent bg-brand-navy" : "text-gray-300"}`}
+              >
+                {lang === "id" ? "KARIR & PETUNJUK KERJA" : "CAREERS & WORK OPPORTUNITIES"}
+              </button>
+              <button
+                onClick={() => { setCurrentView("hosting"); setMobileMenuOpen(false); }}
+                className={`w-full text-left px-4 py-3 rounded-xl text-sm font-bold ${currentView === "hosting" ? "text-brand-accent bg-brand-navy" : "text-gray-300"}`}
+              >
+                {lang === "id" ? "PESAN HOSTING & DOMAIN" : "ORDER HOSTING & DOMAIN"}
               </button>
               <button
                 onClick={() => { setCurrentView("admin"); setMobileMenuOpen(false); }}
@@ -456,7 +494,7 @@ export default function App() {
                     <div className="lg:col-span-7 space-y-10" id="about-content-block">
                       <div className="space-y-4">
                         <span className="text-xs sm:text-sm font-semibold text-brand-accent tracking-[0.15em] uppercase font-mono block">
-                          PT FAS TECHNOLOGIES
+                          PT FAS TECHNOLOGY SOLUTIONS
                         </span>
                         <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold text-brand-dark tracking-tight leading-tight">
                           {t.aboutTitle}
@@ -931,7 +969,7 @@ export default function App() {
                             <div>
                               <strong className="block text-gray-300 mb-0.5">{t.contactAddress}</strong>
                               <p className="text-gray-400 font-light leading-relaxed">
-                                Graha FAS, Lantai 5, Kav. 12, Sudirman, Jakarta Selatan, Indonesia
+                                Graha Fas, Lantai 5, Kav. 12, Sudirman, Jakarta Selatan, Indonesia
                               </p>
                             </div>
                           </div>
@@ -969,8 +1007,8 @@ export default function App() {
                       <div className="rounded-[2rem] overflow-hidden border border-blue-100 shadow-lg h-60 relative group">
                         <div className="absolute inset-0 bg-blue-100 flex flex-col items-center justify-center p-4 text-center space-y-2">
                           <Building className="w-10 h-10 text-brand-navy animate-bounce" />
-                          <strong className="text-brand-dark text-xs sm:text-sm">Graha FAS, Jakarta, ID</strong>
-                          <p className="text-[11px] text-gray-500 max-w-xs">PT FAS Technologies Corporate Headquarters Location</p>
+                          <strong className="text-brand-dark text-xs sm:text-sm">Graha Fas, Jakarta, ID</strong>
+                          <p className="text-[11px] text-gray-500 max-w-xs">PT Fas Technology Solutions Corporate Headquarters Location</p>
                           <a 
                             href="https://maps.google.com" 
                             target="_blank" 
@@ -1056,6 +1094,32 @@ export default function App() {
             </motion.div>
           )}
 
+          {/* VIEW: CAREERS PORTAL & INTEGRATED APPLICATION FORM */}
+          {currentView === "careers" && (
+            <motion.div
+              key="careers-view"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.3 }}
+            >
+              <CareersView lang={lang} />
+            </motion.div>
+          )}
+
+          {/* VIEW: FAS HOSTING B2B RESELLER & DEVOPS SUITE */}
+          {currentView === "hosting" && (
+            <motion.div
+              key="hosting-view"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.3 }}
+            >
+              <HostingHub lang={lang} />
+            </motion.div>
+          )}
+
         </AnimatePresence>
       </main>
 
@@ -1071,11 +1135,11 @@ export default function App() {
                   <Layers className="w-5.5 h-5.5 text-brand-accent" />
                 </div>
                 <span className="font-display font-extrabold text-lg text-white">
-                  FAS<span className="text-brand-accent"> Technologies</span>
+                  Fas<span className="text-brand-accent"> Technology Solutions</span>
                 </span>
               </div>
               <p className="text-xs text-gray-400 leading-relaxed max-w-sm">
-                {t.footerTagline} PT FAS Technologies is committed to absolute engineering quality, legal compliance, and smart public automation architectures.
+                {t.footerTagline} PT Fas Technology Solutions is committed to absolute engineering quality, legal compliance, and smart public automation architectures.
               </p>
             </div>
 
@@ -1113,7 +1177,7 @@ export default function App() {
           <div className="border-t border-white/10 pt-8 mt-12 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
             <span>{t.footerCopyright}</span>
             <span className="flex items-center gap-1">
-              Crafted with <Heart className="w-3.5 h-3.5 text-brand-accent fill-current animate-pulse" /> by PT FAS Engineering
+              Crafted with <Heart className="w-3.5 h-3.5 text-brand-accent fill-current animate-pulse" /> by PT Fas Technology Solutions Engineering
             </span>
           </div>
         </div>

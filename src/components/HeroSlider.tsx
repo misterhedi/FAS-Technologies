@@ -76,7 +76,7 @@ export default function HeroSlider({ lang }: HeroSliderProps) {
     return (
       <div className="relative bg-brand-dark min-h-[550px] flex items-center justify-center text-white text-center px-4">
         <div className="space-y-4 max-w-xl">
-          <h1 className="text-4xl font-display font-extrabold text-white">PT FAS Technologies</h1>
+          <h1 className="text-4xl font-display font-extrabold text-white">PT Fas Technology Solutions</h1>
           <p className="text-gray-400">Pioneering GovTech Smart Platforms & Custom Software Engineering</p>
         </div>
       </div>

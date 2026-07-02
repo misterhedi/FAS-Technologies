@@ -21,7 +21,9 @@ import {
   Check,
   TrendingUp,
   Shield,
-  FileText
+  FileText,
+  Briefcase,
+  Server
 } from "lucide-react";
 import DashboardStats from "./DashboardStats";
 import BlogCMS from "./BlogCMS";
@@ -32,6 +34,8 @@ import GatewaySettings from "./GatewaySettings";
 import FinanceCMS from "./FinanceCMS";
 import SecurityCMS from "./SecurityCMS";
 import ActivityLogsCMS from "./ActivityLogsCMS";
+import CareersCMS from "./CareersCMS";
+import WhmcsConfigurator from "./WhmcsConfigurator";
 
 interface AdminPanelProps {
   lang: "id" | "en";
@@ -41,6 +45,31 @@ export default function AdminPanel({ lang }: AdminPanelProps) {
   // Available Roles: Super Admin, Admin, Editor, Customer Service, Customer
   const [activeRole, setActiveRole] = useState<"Super Admin" | "Admin" | "Editor" | "Customer Service" | "Customer">("Super Admin");
   const [activeTab, setActiveTab] = useState<string>("dashboard");
+
+  // Fas Hosting Infrastructure Settings States
+  const [infraBaseUrl, setInfraBaseUrl] = useState("https://api.fas.co.id/v1");
+  const [infraApiKey, setInfraApiKey] = useState("");
+  const [infraHandlePrefix, setInfraHandlePrefix] = useState("fash");
+  const [showInfraKey, setShowInfraKey] = useState(false);
+  const [infraSaved, setInfraSaved] = useState(false);
+
+  // Fetch configurations from server
+  useEffect(() => {
+    const fetchInfraSettings = async () => {
+      try {
+        const res = await fetch("/api/settings");
+        if (res.ok) {
+          const data = await res.json();
+          if (data.registrar_base_url) setInfraBaseUrl(data.registrar_base_url);
+          if (data.registrar_api_key) setInfraApiKey(data.registrar_api_key);
+          if (data.registrar_handle_prefix) setInfraHandlePrefix(data.registrar_handle_prefix);
+        }
+      } catch (err) {
+        console.error("Failed to load registrar settings in AdminPanel", err);
+      }
+    };
+    fetchInfraSettings();
+  }, []);
 
   // Customer Orders State for Customer Role view
   const [customerOrders, setCustomerOrders] = useState<any[]>([]);
@@ -82,7 +111,9 @@ export default function AdminPanel({ lang }: AdminPanelProps) {
           { id: "products", label: lang === "id" ? "Katalog Solusi" : "Product Catalog", icon: ShoppingBag },
           { id: "orders", label: lang === "id" ? "Transaksi Masuk" : "Sales Orders", icon: Receipt },
           { id: "faqs", label: lang === "id" ? "Kelola FAQ" : "FAQ Q&A Manager", icon: HelpCircle },
+          { id: "careers_cms", label: lang === "id" ? "Manajemen Karir" : "Careers Portal", icon: Briefcase },
           { id: "settings", label: lang === "id" ? "Pengaturan Pembayaran" : "Payment Settings", icon: Settings },
+          { id: "whmcs_registrar", label: lang === "id" ? "WHMCS Registrar" : "WHMCS Registrar", icon: FileCode },
           { id: "security", label: lang === "id" ? "Keamanan Siber" : "Cyber Security", icon: Shield },
           { id: "activity_logs", label: lang === "id" ? "Log Aktivitas" : "Activity Logs", icon: FileText }
         ];
@@ -94,7 +125,9 @@ export default function AdminPanel({ lang }: AdminPanelProps) {
           { id: "products", label: lang === "id" ? "Katalog Solusi" : "Product Catalog", icon: ShoppingBag },
           { id: "orders", label: lang === "id" ? "Transaksi Masuk" : "Sales Orders", icon: Receipt },
           { id: "faqs", label: lang === "id" ? "Kelola FAQ" : "FAQ Q&A Manager", icon: HelpCircle },
+          { id: "careers_cms", label: lang === "id" ? "Manajemen Karir" : "Careers Portal", icon: Briefcase },
           { id: "settings", label: lang === "id" ? "Pengaturan Pembayaran" : "Payment Settings", icon: Settings },
+          { id: "whmcs_registrar", label: lang === "id" ? "WHMCS Registrar" : "WHMCS Registrar", icon: FileCode },
           { id: "security", label: lang === "id" ? "Keamanan Siber" : "Cyber Security", icon: Shield },
           { id: "activity_logs", label: lang === "id" ? "Log Aktivitas" : "Activity Logs", icon: FileText }
         ];
@@ -138,7 +171,7 @@ export default function AdminPanel({ lang }: AdminPanelProps) {
         // For security, download schema snapshot or mock backup download
         const resDb = await fetch("/api/orders");
         const orders = await resDb.json();
-        const blob = new Blob([JSON.stringify({ orders, companyName: "PT FAS Technologies" }, null, 2)], { type: "application/json" });
+        const blob = new Blob([JSON.stringify({ orders, companyName: "PT Fas Technology Solutions" }, null, 2)], { type: "application/json" });
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
@@ -182,7 +215,7 @@ export default function AdminPanel({ lang }: AdminPanelProps) {
               <span>Role Sandbox Simulator</span>
             </div>
             <h2 className="font-display font-extrabold text-xl sm:text-2xl text-white">
-              {lang === "id" ? "Portal Administrasi Cerdas PT FAS" : "PT FAS Smart Administration Suite"}
+              {lang === "id" ? "Portal Administrasi Cerdas PT Fas Technology Solutions" : "PT Fas Technology Solutions Smart Administration Suite"}
             </h2>
             <p className="text-xs text-gray-400">
               {lang === "id" 
@@ -313,6 +346,134 @@ export default function AdminPanel({ lang }: AdminPanelProps) {
               <GatewaySettings lang={lang} />
             )}
 
+            {/* WHMCS REGISTRAR SETTINGS TAB */}
+            {activeTab === "whmcs_registrar" && (
+              <div className="space-y-8" id="whmcs-registrar-panel">
+                {/* Fas Hosting Infrastructure Settings Card */}
+                <div className="bg-gradient-to-br from-brand-dark to-brand-navy text-white rounded-[2rem] p-6 sm:p-8 shadow-xl border border-brand-navy/60 space-y-6 relative overflow-hidden">
+                  <div className="absolute top-0 right-0 w-40 h-40 bg-brand-accent/5 rounded-full blur-3xl pointer-events-none"></div>
+                  
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-5">
+                    <div>
+                      <h3 className="font-display font-extrabold text-lg text-white flex items-center gap-2">
+                        <Server className="w-5 h-5 text-brand-accent animate-pulse" />
+                        <span>{lang === "id" ? "Pengaturan Infrastruktur Fas Hosting" : "Fas Hosting Infrastructure Settings"}</span>
+                      </h3>
+                      <p className="text-xs text-gray-400 mt-1">
+                        {lang === "id" 
+                          ? "Konfigurasi autentikasi API Reseller Registrar untuk sinkronisasi WHMCS." 
+                          : "Configure the API Reseller Registrar credentials for dynamic WHMCS syncing."}
+                      </p>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={async () => {
+                        const configObj = {
+                          registrar_base_url: infraBaseUrl,
+                          registrar_api_key: infraApiKey,
+                          registrar_handle_prefix: infraHandlePrefix
+                        };
+                        try {
+                          await fetch("/api/settings", {
+                            method: "PUT",
+                            headers: {
+                              "Content-Type": "application/json"
+                            },
+                            body: JSON.stringify(configObj)
+                          });
+                        } catch (err) {
+                          console.error("Failed to save registrar configurations", err);
+                        }
+                        console.log("Saving configurations for WhmcsIntegration / WhmcsService:", {
+                          baseUrl: infraBaseUrl,
+                          apiKey: infraApiKey,
+                          contactHandlePrefix: infraHandlePrefix
+                        });
+                        setInfraSaved(true);
+                        setTimeout(() => setInfraSaved(false), 3000);
+                      }}
+                      className="px-6 py-2.5 bg-brand-accent hover:bg-brand-accent/90 text-brand-dark font-black text-xs rounded-xl transition-all shadow-md cursor-pointer flex items-center justify-center gap-2 self-start sm:self-center"
+                    >
+                      <Check className="w-4 h-4" />
+                      <span>{lang === "id" ? "Simpan Konfigurasi" : "Save Configuration"}</span>
+                    </button>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    <div className="space-y-1.5">
+                      <label className="text-[11px] font-black uppercase text-brand-accent tracking-wider block">
+                        {lang === "id" ? "URL Basis API" : "API Base URL"}
+                      </label>
+                      <input
+                        type="url"
+                        value={infraBaseUrl}
+                        onChange={(e) => setInfraBaseUrl(e.target.value)}
+                        className="w-full px-4 py-2.5 rounded-xl border border-white/10 focus:outline-none focus:border-brand-accent bg-white/5 text-white text-xs font-mono font-bold placeholder-white/20"
+                        placeholder="https://api.example.id/v1"
+                      />
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <label className="text-[11px] font-black uppercase text-brand-accent tracking-wider block">
+                        {lang === "id" ? "Kunci API (Masked)" : "API Key (Masked)"}
+                      </label>
+                      <div className="relative">
+                        <input
+                          type={showInfraKey ? "text" : "password"}
+                          value={infraApiKey}
+                          onChange={(e) => setInfraApiKey(e.target.value)}
+                          className="w-full pl-4 pr-16 py-2.5 rounded-xl border border-white/10 focus:outline-none focus:border-brand-accent bg-white/5 text-white text-xs font-mono font-bold placeholder-white/20"
+                          placeholder="rsl_live_..."
+                        />
+                        <button
+                          type="button"
+                          onClick={() => setShowInfraKey(!showInfraKey)}
+                          className="absolute inset-y-0 right-3 flex items-center text-xs font-black text-brand-accent hover:text-white cursor-pointer transition-colors"
+                        >
+                          {showInfraKey ? (lang === "id" ? "Hide" : "Hide") : (lang === "id" ? "Show" : "Show")}
+                        </button>
+                      </div>
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <label className="text-[11px] font-black uppercase text-brand-accent tracking-wider block">
+                        {lang === "id" ? "Prefix Kontak Handle" : "Contact Handle Prefix"}
+                      </label>
+                      <input
+                        type="text"
+                        value={infraHandlePrefix}
+                        onChange={(e) => setInfraHandlePrefix(e.target.value.toLowerCase().replace(/[^a-z0-9]/g, ""))}
+                        className="w-full px-4 py-2.5 rounded-xl border border-white/10 focus:outline-none focus:border-brand-accent bg-white/5 text-white text-xs font-mono font-bold placeholder-white/20"
+                        placeholder="fash"
+                      />
+                    </div>
+                  </div>
+
+                  {infraSaved && (
+                    <div className="bg-emerald-500/10 border border-emerald-500/30 rounded-xl p-3 flex items-center gap-2.5 text-emerald-400 text-xs font-bold animate-fadeIn">
+                      <Check className="w-4 h-4 text-emerald-400 shrink-0" />
+                      <span>
+                        {lang === "id" 
+                          ? "Konfigurasi Fas Hosting berhasil disimulasikan & dicatat di console browser!" 
+                          : "Fas Hosting configuration successfully simulated & saved to the browser console!"}
+                      </span>
+                    </div>
+                  )}
+                </div>
+
+                {/* WHMCS REGISTRAR PLATFORM TESTER / CONFIGURATOR */}
+                <WhmcsConfigurator 
+                  lang={lang} 
+                  initialConfig={{ 
+                    baseUrl: infraBaseUrl, 
+                    apiKey: infraApiKey, 
+                    contactHandlePrefix: infraHandlePrefix 
+                  }} 
+                />
+              </div>
+            )}
+
             {/* CYBER SECURITY TAB */}
             {activeTab === "security" && (
               <SecurityCMS lang={lang} />
@@ -321,6 +482,11 @@ export default function AdminPanel({ lang }: AdminPanelProps) {
             {/* ACTIVITY LOGS TAB */}
             {activeTab === "activity_logs" && (
               <ActivityLogsCMS lang={lang} />
+            )}
+
+            {/* CAREERS & HR PORTAL CMS TAB */}
+            {activeTab === "careers_cms" && (
+              <CareersCMS lang={lang} />
             )}
 
             {/* CUSTOMER TAB (RETRIEVE OWN LICENSES AND DOWNLOAD ZONE) */}
@@ -414,8 +580,8 @@ export default function AdminPanel({ lang }: AdminPanelProps) {
                               <p className="font-extrabold">{lang === "id" ? "Layanan Adalah Konsultasi IT" : "Enterprise Consulting Service"}</p>
                               <p className="text-gray-500 mt-0.5">
                                 {lang === "id" 
-                                  ? "Pesanan Anda mencakup jasa konsultasi/audit TI berkelas tinggi. Tim ahli rekayasa PT FAS Technologies akan segera menghubungi Anda untuk penjadwalan timeline." 
-                                  : "Your order details high-end IT advisory. PT FAS engineering taskforce will coordinate direct kick-off schedule soon."}
+                                  ? "Pesanan Anda mencakup jasa konsultasi/audit TI berkelas tinggi. Tim ahli rekayasa PT Fas Technology Solutions akan segera menghubungi Anda untuk penjadwalan timeline." 
+                                  : "Your order details high-end IT advisory. PT Fas Technology Solutions engineering taskforce will coordinate direct kick-off schedule soon."}
                               </p>
                             </div>
                           </div>

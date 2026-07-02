@@ -112,6 +112,36 @@ export interface ActivityLog {
   severity: "info" | "warning" | "danger" | "success";
 }
 
+export interface Job {
+  id: string;
+  title: { id: string; en: string };
+  department: { id: string; en: string };
+  division: "HEDRA" | "4&6 Studio" | "Core Engineering";
+  location: { id: string; en: string };
+  type: "Full-time" | "Part-time" | "Contract" | "Internship";
+  experience: { id: string; en: string };
+  salary: { id: string; en: string };
+  description: { id: string; en: string };
+  requirements: { id: string[]; en: string[] };
+  responsibilities: { id: string[]; en: string[] };
+  active: boolean;
+  created_at: string;
+}
+
+export interface JobApplication {
+  id: string;
+  job_id: string;
+  job_title: string;
+  name: string;
+  email: string;
+  phone: string;
+  linkedin_url?: string;
+  portfolio_url?: string;
+  cover_letter: string;
+  status: "pending" | "reviewed" | "interview" | "rejected" | "accepted";
+  created_at: string;
+}
+
 export interface DatabaseSchema {
   articles: Article[];
   categories: { id: string; name: { id: string; en: string } }[];
@@ -125,6 +155,8 @@ export interface DatabaseSchema {
   users: any[];
   cashflow: CashflowTransaction[];
   activityLogs: ActivityLog[];
+  jobs: Job[];
+  applications: JobApplication[];
 }
 
 const initialDB: DatabaseSchema = {
@@ -154,8 +186,8 @@ const initialDB: DatabaseSchema = {
         en: "Learn how information technology restructures bureaucratic government systems to be transparent, responsive, and driven by integrated data."
       },
       content: {
-        id: "### Tantangan dan Solusi Digitalisasi Pemerintahan\n\nDi era globalisasi saat ini, ekspektasi masyarakat terhadap kecepatan dan kemudahan akses layanan publik terus meningkat secara drastis. Birokrasi konvensional yang identik dengan proses panjang, tumpang tindih regulasi, serta tumpukan kertas administratif kini menghadapi tuntutan transformasi digital mutlak.\n\n#### 1. Tantangan Silo Data (Data Silo)\nSalah satu hambatan terbesar dalam instansi pemerintah adalah silo data, di mana setiap kementerian atau dinas mengelola pusat datanya sendiri tanpa adanya interoperabilitas. Akibatnya, sinkronisasi data kependudukan atau bantuan sosial sering kali tidak akurat.\n\n#### 2. Keamanan Informasi dan Data Pribadi\nDengan digitalisasi layanan publik, ancaman serangan siber (cybersecurity threats) seperti ransomware dan pembobolan database meningkat. Keamanan sistem harus dirancang dengan pendekatan zero-trust.\n\n#### 3. Solusi Terpadu: HEDRA Platform\nPT FAS Technologies menghadirkan **HEDRA**, sebuah platform pintar e-government yang mengintegrasikan layanan administrasi publik, kependudukan, serta portal pengaduan warga secara satu pintu. Dengan API terstandardisasi, platform ini menjamin integrasi tanpa hambatan antar unit kerja.",
-        en: "### Challenges and Solutions of Government Digitalization\n\nIn today's globalized era, public expectations for swift and seamless access to public services are surging. Conventional bureaucracies characterized by long processing times, overlapping regulations, and paper piles are under absolute pressure to transform.\n\n#### 1. The Challenge of Data Silos\nOne of the greatest bottlenecks in government institutions is data silos, where each ministry or department manages its own data center without any interoperability. Consequently, synchronizing population records or social assistance statistics is prone to error.\n\n#### 2. Information Security and Personal Data Protection\nWith the digitalization of public portals, cybersecurity threats such as ransomware and database breaches escalate. Systems must be designed with a zero-trust model.\n\n#### 3. Unified Solution: HEDRA Platform\nPT FAS Technologies introduces **HEDRA**, an intelligent e-government platform that unifies public administration, municipal registration, and citizen reporting portals under a single gateway. Powered by standardized API engines, this platform ensures seamless integration across municipal divisions."
+        id: "### Tantangan dan Solusi Digitalisasi Pemerintahan\n\nDi era globalisasi saat ini, ekspektasi masyarakat terhadap kecepatan dan kemudahan akses layanan publik terus meningkat secara drastis. Birokrasi konvensional yang identik dengan proses panjang, tumpang tindih regulasi, serta tumpukan kertas administratif kini menghadapi tuntutan transformasi digital mutlak.\n\n#### 1. Tantangan Silo Data (Data Silo)\nSalah satu hambatan terbesar dalam instansi pemerintah adalah silo data, di mana setiap kementerian atau dinas mengelola pusat datanya sendiri tanpa adanya interoperabilitas. Akibatnya, sinkronisasi data kependudukan atau bantuan sosial sering kali tidak akurat.\n\n#### 2. Keamanan Informasi dan Data Pribadi\nDengan digitalisasi layanan publik, ancaman serangan siber (cybersecurity threats) seperti ransomware dan pembobolan database meningkat. Keamanan sistem harus dirancang dengan pendekatan zero-trust.\n\n#### 3. Solusi Terpadu: HEDRA Platform\nPT Fas Technology Solutions menghadirkan **HEDRA**, sebuah platform pintar e-government yang mengintegrasikan layanan administrasi publik, kependudukan, serta portal pengaduan warga secara satu pintu. Dengan API terstandardisasi, platform ini menjamin integrasi tanpa hambatan antar unit kerja.",
+        en: "### Challenges and Solutions of Government Digitalization\n\nIn today's globalized era, public expectations for swift and seamless access to public services are surging. Conventional bureaucracies characterized by long processing times, overlapping regulations, and paper piles are under absolute pressure to transform.\n\n#### 1. The Challenge of Data Silos\nOne of the greatest bottlenecks in government institutions is data silos, where each ministry or department manages its own data center without any interoperability. Consequently, synchronizing population records or social assistance statistics is prone to error.\n\n#### 2. Information Security and Personal Data Protection\nWith the digitalization of public portals, cybersecurity threats such as ransomware and database breaches escalate. Systems must be designed with a zero-trust model.\n\n#### 3. Unified Solution: HEDRA Platform\nPT Fas Technology Solutions introduces **HEDRA**, an intelligent e-government platform that unifies public administration, municipal registration, and citizen reporting portals under a single gateway. Powered by standardized API engines, this platform ensures seamless integration across municipal divisions."
       },
       featured_image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=800",
       category_id: "cat-1",
@@ -204,8 +236,8 @@ const initialDB: DatabaseSchema = {
         en: "In-depth review of data encryption mechanisms, SSL certificates, zero-trust network models, and routine penetration testing (Pentest) audits."
       },
       content: {
-        id: "### Mengamankan Portal Publik\n\nKetika sebuah portal layanan publik diluncurkan, platform tersebut secara otomatis menjadi target dari berbagai serangan siber global. Data kependudukan, rekam medis, dan transaksi finansial adalah target utama para peretas.\n\n#### Strategi Keamanan FAS Technologies:\n- **Enkripsi AES-256**: Seluruh data sensitif dienkripsi baik saat ditransmisikan maupun saat disimpan di database.\n- **Zero-Trust Access**: Batasan akses ketat berdasarkan peran pengguna (role-based access control) untuk mencegah kebocoran data internal.\n- **Rutin Penetration Testing**: Melakukan uji penetrasi berkala bersama sertifikasi keamanan nasional.",
-        en: "### Securing Public-Facing Portals\n\nWhen a public service portal goes live, it immediately attracts global cyberattacks. Population registry records, healthcare credentials, and financial receipts are high-value targets for hackers.\n\n#### FAS Technologies Cybersecurity Framework:\n- **AES-256 Encryption**: All sensitive data is encrypted in transit and at rest in our databases.\n- **Zero-Trust Access**: Tight role-based access controls prevent inside leaks and credentials misuse.\n- **Routine Penetration Testing**: Periodic security penetration testing ensures alignment with safety compliance rules."
+        id: "### Mengamankan Portal Publik\n\nKetika sebuah portal layanan publik diluncurkan, platform tersebut secara otomatis menjadi target dari berbagai serangan siber global. Data kependudukan, rekam medis, dan transaksi finansial adalah target utama para peretas.\n\n#### Strategi Keamanan Fas Technology Solutions:\n- **Enkripsi AES-256**: Seluruh data sensitif dienkripsi baik saat ditransmisikan maupun saat disimpan di database.\n- **Zero-Trust Access**: Batasan akses ketat berdasarkan peran pengguna (role-based access control) untuk mencegah kebocoran data internal.\n- **Rutin Penetration Testing**: Melakukan uji penetrasi berkala bersama sertifikasi keamanan nasional.",
+        en: "### Securing Public-Facing Portals\n\nWhen a public service portal goes live, it immediately attracts global cyberattacks. Population registry records, healthcare credentials, and financial receipts are high-value targets for hackers.\n\n#### Fas Technology Solutions Cybersecurity Framework:\n- **AES-256 Encryption**: All sensitive data is encrypted in transit and at rest in our databases.\n- **Zero-Trust Access**: Tight role-based access controls prevent inside leaks and credentials misuse.\n- **Routine Penetration Testing**: Periodic security penetration testing ensures alignment with safety compliance rules."
       },
       featured_image: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=800",
       category_id: "cat-3",
@@ -239,8 +271,8 @@ const initialDB: DatabaseSchema = {
     {
       id: "prod-2",
       name: {
-        id: "Jasa Pembuatan Website & Aplikasi Custom (FAS Studio)",
-        en: "Custom Website & Mobile App Development (FAS Studio)"
+        id: "Jasa Pembuatan Website & Aplikasi Custom (Fas Studio)",
+        en: "Custom Website & Mobile App Development (Fas Studio)"
       },
       slug: "custom-web-mobile-app-development",
       description: {
@@ -289,6 +321,186 @@ const initialDB: DatabaseSchema = {
       featured_image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&q=80&w=400",
       status: "active",
       created_at: "2026-06-01T00:00:00Z"
+    },
+    {
+      id: "prod-hosting-startup",
+      name: {
+        id: "Startup Cloud Hosting (2GB SSD)",
+        en: "Startup Cloud Hosting (2GB SSD)"
+      },
+      slug: "hosting-startup",
+      description: {
+        id: "Hosting cloud handal untuk website skala kecil / portofolio. Kapasitas 2GB SSD, bandwidth unlimited, dan gratis sertifikat SSL.",
+        en: "Reliable cloud hosting for small websites / portfolios. 2GB SSD storage, unlimited bandwidth, and free SSL certificate."
+      },
+      price: 348000,
+      stock: 999,
+      type: "service",
+      featured_image: "https://images.unsplash.com/photo-1600132806370-bf17e65e942f?auto=format&fit=crop&q=80&w=400",
+      status: "active",
+      created_at: "2026-06-01T00:00:00Z"
+    },
+    {
+      id: "prod-hosting-business",
+      name: {
+        id: "Business Cloud Hosting (10GB SSD)",
+        en: "Business Cloud Hosting (10GB SSD)"
+      },
+      slug: "hosting-business",
+      description: {
+        id: "Hosting performa tinggi untuk e-commerce dan website bisnis. Kapasitas 10GB SSD NVMe, CPU 2 Core, RAM 2GB, backup harian otomatis.",
+        en: "High-performance hosting for e-commerce and business websites. 10GB SSD NVMe, 2 Core CPU, 2GB RAM, automatic daily backup."
+      },
+      price: 948000,
+      stock: 999,
+      type: "service",
+      featured_image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=400",
+      status: "active",
+      created_at: "2026-06-01T00:00:00Z"
+    },
+    {
+      id: "prod-hosting-enterprise",
+      name: {
+        id: "Enterprise Cloud Hosting (Unlimited SSD)",
+        en: "Enterprise Cloud Hosting (Unlimited SSD)"
+      },
+      slug: "hosting-enterprise",
+      description: {
+        id: "Infrastruktur dedicated cloud untuk aplikasi kritikal korporat. Kapasitas SSD NVMe Unlimited, CPU 4 Core, RAM 4GB, isolasi resource penuh.",
+        en: "Dedicated cloud infrastructure for critical corporate applications. Unlimited SSD NVMe storage, 4 Core CPU, 4GB RAM, full resource isolation."
+      },
+      price: 1788000,
+      stock: 999,
+      type: "service",
+      featured_image: "https://images.unsplash.com/photo-1551808525-51a94da548ce?auto=format&fit=crop&q=80&w=400",
+      status: "active",
+      created_at: "2026-06-01T00:00:00Z"
+    },
+    {
+      id: "prod-domain-com",
+      name: {
+        id: "Pendaftaran Domain .com (1 Tahun)",
+        en: "Domain .com Registration (1 Year)"
+      },
+      slug: "domain-com",
+      description: {
+        id: "Pendaftaran domain ekstensi internasional populer .com selama satu tahun penuh melalui sistem registrar WHMCS.",
+        en: "Registration of the popular international .com domain extension for one full year via WHMCS registrar integration."
+      },
+      price: 195000,
+      stock: 9999,
+      type: "service",
+      featured_image: "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&q=80&w=400",
+      status: "active",
+      created_at: "2026-06-01T00:00:00Z"
+    },
+    {
+      id: "prod-domain-id",
+      name: {
+        id: "Pendaftaran Domain .id (1 Tahun)",
+        en: "Domain .id Registration (1 Year)"
+      },
+      slug: "domain-id",
+      description: {
+        id: "Pendaftaran domain ekstensi premium Indonesia (.id) selama satu tahun penuh dengan aktivasi instan tanpa dokumen.",
+        en: "Registration of premium Indonesian (.id) domain extension for one full year with instant activation and no document requirements."
+      },
+      price: 225000,
+      stock: 9999,
+      type: "service",
+      featured_image: "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&q=80&w=400",
+      status: "active",
+      created_at: "2026-06-01T00:00:00Z"
+    },
+    {
+      id: "prod-domain-coid",
+      name: {
+        id: "Pendaftaran Domain .co.id (1 Tahun)",
+        en: "Domain .co.id Registration (1 Year)"
+      },
+      slug: "domain-coid",
+      description: {
+        id: "Pendaftaran domain bisnis resmi Indonesia (.co.id) selama satu tahun penuh. Memerlukan dokumen legalitas CV/PT/Merek.",
+        en: "Registration of official Indonesian business (.co.id) domain extension for one full year. Requires legal CV/PT/Trademark documents."
+      },
+      price: 345000,
+      stock: 9999,
+      type: "service",
+      featured_image: "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&q=80&w=400",
+      status: "active",
+      created_at: "2026-06-01T00:00:00Z"
+    },
+    {
+      id: "prod-vps-starter",
+      name: {
+        id: "VPS Starter KVM (1 Core vCPU / 2GB RAM / 40GB SSD)",
+        en: "VPS Starter KVM (1 Core vCPU / 2GB RAM / 40GB SSD)"
+      },
+      slug: "vps-starter",
+      description: {
+        id: "Virtual Private Server berskala mini dengan teknologi KVM penuh. Kecepatan port 1 Gbps, dedicated IP, OS Linux pilihan.",
+        en: "Mini Virtual Private Server built with full KVM virtualization. 1 Gbps port speed, dedicated IP, choice of Linux OS."
+      },
+      price: 1188000,
+      stock: 500,
+      type: "service",
+      featured_image: "https://images.unsplash.com/photo-1600132806370-bf17e65e942f?auto=format&fit=crop&q=80&w=400",
+      status: "active",
+      created_at: "2026-06-01T00:00:00Z"
+    },
+    {
+      id: "prod-vps-pro",
+      name: {
+        id: "VPS Professional KVM (2 Core vCPU / 4GB RAM / 80GB SSD)",
+        en: "VPS Professional KVM (2 Core vCPU / 4GB RAM / 80GB SSD)"
+      },
+      slug: "vps-pro",
+      description: {
+        id: "VPS performa tinggi untuk aplikasi production. Akses root penuh, dedicated IPv4, KVM virtualization, SSD NVMe storage super cepat.",
+        en: "High performance VPS for production applications. Full root access, dedicated IPv4, KVM virtualization, super fast SSD NVMe storage."
+      },
+      price: 2388000,
+      stock: 500,
+      type: "service",
+      featured_image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=400",
+      status: "active",
+      created_at: "2026-06-01T00:00:00Z"
+    },
+    {
+      id: "prod-cpanel-starter",
+      name: {
+        id: "cPanel Shared Starter (10GB Storage / 5 Accounts)",
+        en: "cPanel Shared Starter (10GB Storage / 5 Accounts)"
+      },
+      slug: "cpanel-starter",
+      description: {
+        id: "Hosting control panel legendaris cPanel. Memuat 5 akun cPanel mandiri, alokasi SSD NVMe 10GB, dan backup harian JetBackup.",
+        en: "Legendary cPanel control panel hosting. Includes 5 independent cPanel accounts, 10GB SSD NVMe allocation, and daily JetBackup."
+      },
+      price: 588000,
+      stock: 1000,
+      type: "service",
+      featured_image: "https://images.unsplash.com/photo-1551808525-51a94da548ce?auto=format&fit=crop&q=80&w=400",
+      status: "active",
+      created_at: "2026-06-01T00:00:00Z"
+    },
+    {
+      id: "prod-cpanel-agency",
+      name: {
+        id: "cPanel Shared Agency (100GB Storage / 50 Accounts)",
+        en: "cPanel Shared Agency (100GB Storage / 50 Accounts)"
+      },
+      slug: "cpanel-agency",
+      description: {
+        id: "Paket reseller cPanel super besar untuk Web Agency dan freelancer. Kelola hingga 50 akun cPanel klien dengan branding label putih milik Anda.",
+        en: "Super large cPanel reseller package for Web Agencies and freelancers. Manage up to 50 client cPanel accounts with your own white-label branding."
+      },
+      price: 2388000,
+      stock: 1000,
+      type: "service",
+      featured_image: "https://images.unsplash.com/photo-1551808525-51a94da548ce?auto=format&fit=crop&q=80&w=400",
+      status: "active",
+      created_at: "2026-06-01T00:00:00Z"
     }
   ],
   orders: [
@@ -323,8 +535,8 @@ const initialDB: DatabaseSchema = {
       company: "Dinas Komunikasi dan Informatika Provinsi",
       logoType: "gov",
       feedback: {
-        id: "Kolaborasi dengan PT FAS Technologies dalam merancang sistem Satu Data Terintegrasi sangat luar biasa. Tim mereka sangat responsif, memahami kompleksitas tata kelola birokrasi, dan menghadirkan solusi yang sangat aman serta mudah digunakan oleh jajaran aparatur sipil negara.",
-        en: "Our collaboration with PT FAS Technologies in designing the Integrated Unified Data platform was outstanding. Their team is exceptionally responsive, understands complex bureaucratic governance workflows, and delivered a highly secure and incredibly intuitive platform for our public sector officers."
+        id: "Kolaborasi dengan PT Fas Technology Solutions dalam merancang sistem Satu Data Terintegrasi sangat luar biasa. Tim mereka sangat responsif, memahami kompleksitas tata kelola birokrasi, dan menghadirkan solusi yang sangat aman serta mudah digunakan oleh jajaran aparatur sipil negara.",
+        en: "Our collaboration with PT Fas Technology Solutions in designing the Integrated Unified Data platform was outstanding. Their team is exceptionally responsive, understands complex bureaucratic governance workflows, and delivered a highly secure and incredibly intuitive platform for our public sector officers."
       },
       rating: 5,
       status: "visible"
@@ -339,8 +551,8 @@ const initialDB: DatabaseSchema = {
       company: "Nusa Digital Logistics",
       logoType: "tech",
       feedback: {
-        id: "Membangun sistem pelacakan armada real-time dan manajemen pergudangan cerdas bersama FAS Studio memberikan dampak efisiensi hingga 35%. Arsitektur cloud-native yang mereka rancang sangat stabil dan siap menghadapi lonjakan trafik tinggi.",
-        en: "Building our real-time fleet tracking and intelligent warehouse management system with FAS Studio drove operational efficiency by 35%. The cloud-native architecture they designed is rock-solid and scale-ready for high traffic spikes."
+        id: "Membangun sistem pelacakan armada real-time dan manajemen pergudangan cerdas bersama Fas Studio memberikan dampak efisiensi hingga 35%. Arsitektur cloud-native yang mereka rancang sangat stabil dan siap menghadapi lonjakan trafik tinggi.",
+        en: "Building our real-time fleet tracking and intelligent warehouse management system with Fas Studio drove operational efficiency by 35%. The cloud-native architecture they designed is rock-solid and scale-ready for high traffic spikes."
       },
       rating: 5,
       status: "visible"
@@ -355,8 +567,8 @@ const initialDB: DatabaseSchema = {
       company: "Sinergi Retail Nusantara",
       logoType: "corp",
       feedback: {
-        id: "FAS Technologies merombak seluruh sistem ERP internal kami dengan mulus. Pendekatan metodologi Agile mereka membuat proses transisi sistem berjalan tanpa mengganggu operasional harian. Layanan purnajual dan dukungan tim teknis sangat patut diacungi jempol.",
-        en: "FAS Technologies seamlessly overhauled our entire internal ERP system. Their Agile methodology ensured a smooth transition with absolutely zero interruption to daily retail operations. Their post-launch support and technical expertise are highly commendable."
+        id: "Fas Technology Solutions merombak seluruh sistem ERP internal kami dengan mulus. Pendekatan metodologi Agile mereka membuat proses transisi sistem berjalan tanpa mengganggu operasional harian. Layanan purnajual dan dukungan tim teknis sangat patut diacungi jempol.",
+        en: "Fas Technology Solutions seamlessly overhauled our entire internal ERP system. Their Agile methodology ensured a smooth transition with absolutely zero interruption to daily retail operations. Their post-launch support and technical expertise are highly commendable."
       },
       rating: 5,
       status: "visible"
@@ -368,8 +580,8 @@ const initialDB: DatabaseSchema = {
       iconName: "Layers",
       category: { id: "Struktur", en: "Structure" },
       question: {
-        id: "Apa perbedaan antara divisi HEDRA dan 4&6 Studio di bawah PT FAS Technologies?",
-        en: "What is the difference between the HEDRA division and 4&6 Studio under PT FAS Technologies?"
+        id: "Apa perbedaan antara divisi HEDRA dan 4&6 Studio di bawah PT Fas Technology Solutions?",
+        en: "What is the difference between the HEDRA division and 4&6 Studio under PT Fas Technology Solutions?"
       },
       answer: {
         id: "HEDRA adalah divisi khusus GovTech yang berfokus penuh pada transformasi digital sektor publik, digitalisasi layanan administrasi pemerintahan, e-government, serta integrasi sistem Satu Data pintar. Sementara itu, 4&6 Studio berfokus pada rekayasa perangkat lunak swasta (Enterprise) dan industri kreatif, seperti pembuatan aplikasi mobile kustom, sistem berbasis kecerdasan buatan (AI), desain UI/UX, serta optimasi cloud infrastructure.",
@@ -382,12 +594,12 @@ const initialDB: DatabaseSchema = {
       iconName: "ShieldCheck",
       category: { id: "Legalitas", en: "Legality" },
       question: {
-        id: "Apakah PT FAS Technologies beroperasi dengan legalitas dan sertifikasi KBLI resmi?",
-        en: "Does PT FAS Technologies operate with official KBLI legality and licensing?"
+        id: "Apakah PT Fas Technology Solutions beroperasi dengan legalitas dan sertifikasi KBLI resmi?",
+        en: "Does PT Fas Technology Solutions operate with official KBLI legality and licensing?"
       },
       answer: {
         id: "Ya, secara legalitas hukum Republik Indonesia kami beroperasi secara penuh di bawah klasifikasi resmi KBLI. Bidang usaha utama kami terdaftar secara resmi di bawah KBLI 62019 (Aktivitas Pemrograman Komputer Lainnya), KBLI 62029 (Aktivitas Konsultasi & Manajemen Fasilitas Komputer), KBLI 62090 (Aktivitas TI & Jasa Komputer Lainnya), KBLI 63111 (Aktivitas Pengolahan Data & Layanan Hosting), dan KBLI 58200 (Penerbitan Peranti Lunak/SaaS) guna menjamin tata kelola hukum yang transparan.",
-        en: "Yes, indeed. PT FAS Technologies is fully incorporated and operates in absolute compliance with the laws of the Republic of Indonesia. Our business sectors are officially registered under official codes, including KBLI 62019 (Other Computer Programming), KBLI 62029 (Other Computer Consultancy), KBLI 62090 (Other IT and Computer Service Activities), KBLI 63111 (Data Processing & Hosting Services), and KBLI 58200 (Software Publishing/SaaS), guaranteeing total legal compliance."
+        en: "Yes, indeed. PT Fas Technology Solutions is fully incorporated and operates in absolute compliance with the laws of the Republic of Indonesia. Our business sectors are officially registered under official codes, including KBLI 62019 (Other Computer Programming), KBLI 62029 (Other Computer Consultancy), KBLI 62090 (Other IT and Computer Service Activities), KBLI 63111 (Data Processing & Hosting Services), and KBLI 58200 (Software Publishing/SaaS), guaranteeing total legal compliance."
       },
       order: 2
     },
@@ -396,8 +608,8 @@ const initialDB: DatabaseSchema = {
       iconName: "Cpu",
       category: { id: "Metodologi", en: "Methodology" },
       question: {
-        id: "Bagaimana metodologi kerja pengembangan sistem yang diterapkan oleh PT FAS Technologies?",
-        en: "What software development methodology does PT FAS Technologies implement?"
+        id: "Bagaimana metodologi kerja pengembangan sistem yang diterapkan oleh PT Fas Technology Solutions?",
+        en: "What software development methodology does PT Fas Technology Solutions implement?"
       },
       answer: {
         id: "Kami menerapkan metodologi Agile Scrum terstruktur yang terbagi dalam 5 tahap: Discovery & Riset komprehensif, Desain UI/UX ergonomis berbasis kebutuhan pengguna, Rekayasa Perangkat Lunak menggunakan kode modular yang aman, Jaminan Kualitas (QA) termasuk uji penetrasi siber, serta Peluncuran sistem terkelola (Cloud/On-Premise) disertai pelatihan staf dan dukungan berkelanjutan.",
@@ -424,8 +636,8 @@ const initialDB: DatabaseSchema = {
       iconName: "Clock",
       category: { id: "Dukungan", en: "Support" },
       question: {
-        id: "Apakah PT FAS Technologies memberikan garansi pemeliharaan sistem purna jual?",
-        en: "Does PT FAS Technologies provide system warranties and post-deployment maintenance?"
+        id: "Apakah PT Fas Technology Solutions memberikan garansi pemeliharaan sistem purna jual?",
+        en: "Does PT Fas Technology Solutions provide system warranties and post-deployment maintenance?"
       },
       answer: {
         id: "Tentu saja. Setiap peluncuran produk dilengkapi dengan jaminan pemeliharaan (maintenance warranty) gratis untuk memantau performa, menstabilkan database, dan menambal bug. Kami juga menawarkan Service Level Agreement (SLA) tambahan untuk pemantauan server cloud 24/7, peningkatan fitur sistem berkala, serta audit berkala untuk mendukung pertumbuhan organisasi Anda tanpa hambatan operasional.",
@@ -442,8 +654,8 @@ const initialDB: DatabaseSchema = {
         en: "Architecting Digital Transformation for the Future"
       },
       subtitle: {
-        id: "PT FAS Technologies menghadirkan e-Government pintar (HEDRA) dan rekayasa software kustom (FAS Studio) dengan keandalan enterprise tingkat tinggi.",
-        en: "PT FAS Technologies delivers robust e-Government intelligence (HEDRA) and bespoke software engineering (FAS Studio) backed by high-capacity enterprise frameworks."
+        id: "PT Fas Technology Solutions menghadirkan e-Government pintar (HEDRA) dan rekayasa software kustom (Fas Studio) dengan keandalan enterprise tingkat tinggi.",
+        en: "PT Fas Technology Solutions delivers robust e-Government intelligence (HEDRA) and bespoke software engineering (Fas Studio) backed by high-capacity enterprise frameworks."
       },
       button_text: {
         id: "Jelajahi Produk Kami",
@@ -476,13 +688,13 @@ const initialDB: DatabaseSchema = {
   ],
   subscribers: [],
   settings: {
-    logo_text: "PT FAS Technologies",
+    logo_text: "PT Fas Technology Solutions",
     contact_email: "info@fastechnologies.co.id",
     contact_phone: "+62 811-1234-5678",
-    office_address: "Menara FAS, Lt. 18, Jl. HR Rasuna Said, Jakarta Selatan, Indonesia",
+    office_address: "Menara Fas, Lt. 18, Jl. HR Rasuna Said, Jakarta Selatan, Indonesia",
     social_twitter: "fastechnologies",
     social_linkedin: "fas-technologies",
-    meta_title: "PT FAS Technologies - Trusted GovTech & Software Engineering Solutions",
+    meta_title: "PT Fas Technology Solutions - Trusted GovTech & Software Engineering Solutions",
     meta_description: "Solusi platform Satu Data Terintegrasi HEDRA, jasa pembuatan aplikasi, audit siber, dan pelatihan komputasi awan berstandar KBLI resmi.",
     
     // Payment Gateway Settings
@@ -496,7 +708,7 @@ const initialDB: DatabaseSchema = {
     bank_transfer_enabled: true,
     bank_transfer_name: "Bank Mandiri",
     bank_transfer_account: "123-00-1122334-5",
-    bank_transfer_holder: "PT FAS Technologies",
+    bank_transfer_holder: "PT Fas Technology Solutions",
     dana_enabled: true,
     dana_phone: "+62 812-3456-7890",
     ovo_enabled: true,
@@ -506,7 +718,12 @@ const initialDB: DatabaseSchema = {
     whatsapp_enabled: false,
     whatsapp_phone: "+62 811-1234-5678",
     whatsapp_status: "disconnected",
-    whatsapp_qr: ""
+    whatsapp_qr: "",
+
+    // WHMCS Reseller Registrar Settings
+    registrar_base_url: "https://api.fas.co.id/v1",
+    registrar_api_key: "rsl_live_3FUq0WFtVjo5dQxOYXd8juJX7L0r13Ra",
+    registrar_handle_prefix: "fash"
   },
   cashflow: [
     {
@@ -568,7 +785,7 @@ const initialDB: DatabaseSchema = {
       date: "2026-06-29",
       type: "expense",
       category: "Office Rent",
-      description: "Biaya Sewa Kantor Menara FAS Lantai 18 & Service Charge Bulanan",
+      description: "Biaya Sewa Kantor Menara Fas Lantai 18 & Service Charge Bulanan",
       amount: 15000000,
       created_at: "2026-06-29T10:00:00Z"
     },
@@ -608,7 +825,7 @@ const initialDB: DatabaseSchema = {
       user_name: "Super Admin",
       user_role: "Super Admin",
       action: "Inisialisasi Sistem",
-      details: "Database PT FAS Technologies diinisialisasi dengan data pabrik (katalog, artikel, pengaturan).",
+      details: "Database PT Fas Technology Solutions diinisialisasi dengan data pabrik (katalog, artikel, pengaturan).",
       severity: "success"
     },
     {
@@ -620,6 +837,155 @@ const initialDB: DatabaseSchema = {
       action: "Pembaruan Pengaturan",
       details: "Mengonfigurasi pengaturan default payment gateway WhatsApp API.",
       severity: "info"
+    }
+  ],
+  jobs: [
+    {
+      id: "job-1",
+      title: { id: "Senior Full-Stack Engineer (GovTech)", en: "Senior Full-Stack Engineer (GovTech)" },
+      department: { id: "Rekayasa Perangkat Lunak", en: "Software Engineering" },
+      division: "HEDRA",
+      location: { id: "Jakarta Selatan (Hybrid)", en: "South Jakarta (Hybrid)" },
+      type: "Full-time",
+      experience: { id: "Minimal 4 Tahun", en: "Minimum 4 Years" },
+      salary: { id: "Rp 18.000.000 - Rp 25.000.000", en: "IDR 18,000,000 - IDR 25,000,000" },
+      description: { 
+        id: "Memimpin rekayasa dan pengembangan sistem layanan publik pintar berskala nasional untuk GovTech Division (HEDRA).", 
+        en: "Lead engineering and development of national-scale smart public service systems for GovTech Division (HEDRA)." 
+      },
+      requirements: {
+        id: [
+          "Menguasai React, Vite, Node.js, Express, dan PostgreSQL.",
+          "Pengalaman membangun aplikasi publik yang aman, andal, dan responsif.",
+          "Mengerti praktik Docker, CI/CD, dan cloud server.",
+          "Keterampilan kepemimpinan dan komunikasi tim yang baik."
+        ],
+        en: [
+          "Mastering React, Vite, Node.js, Express, and PostgreSQL.",
+          "Experience building secure, reliable, and responsive public applications.",
+          "Understanding Docker, CI/CD, and cloud server practices.",
+          "Strong leadership and team communication skills."
+        ]
+      },
+      responsibilities: {
+        id: [
+          "Merancang arsitektur web tangguh untuk proyek digitalisasi sektor publik.",
+          "Bekerja sama erat dengan manajer produk dan desainer UI/UX.",
+          "Menulis kode yang bersih, terdokumentasi dengan baik, dan mudah dipelihara.",
+          "Melakukan pengujian rutin dan audit keamanan tingkat kode."
+        ],
+        en: [
+          "Design resilient web architectures for public sector digitization projects.",
+          "Collaborate closely with product managers and UI/UX designers.",
+          "Write clean, well-documented, and highly maintainable code.",
+          "Perform routine testing and code-level security audits."
+        ]
+      },
+      active: true,
+      created_at: "2026-07-01T08:00:00Z"
+    },
+    {
+      id: "job-2",
+      title: { id: "DevSecOps & Cloud Specialist", en: "DevSecOps & Cloud Specialist" },
+      department: { id: "Infrastruktur & Keamanan", en: "Infrastructure & Security" },
+      division: "Core Engineering",
+      location: { id: "Jakarta Selatan (Hybrid)", en: "South Jakarta (Hybrid)" },
+      type: "Full-time",
+      experience: { id: "Minimal 3 Tahun", en: "Minimum 3 Years" },
+      salary: { id: "Rp 15.000.000 - Rp 22.000.000", en: "IDR 15,000,000 - IDR 22,000,000" },
+      description: { 
+        id: "Mengonfigurasi, mengamankan, dan memelihara seluruh server cloud run, database, dan sistem proteksi WAF PT Fas Technology Solutions.", 
+        en: "Configure, secure, and maintain all cloud run servers, databases, and WAF protection systems of PT Fas Technology Solutions." 
+      },
+      requirements: {
+        id: [
+          "Pengalaman mendalam dengan Google Cloud Platform (GCP) atau cloud provider sejenis.",
+          "Memahami konfigurasi Nginx reverse proxy, firewall, dan mitigasi DDoS.",
+          "Keahlian dalam mengelola orkestrasi container Docker.",
+          "Sertifikasi keamanan cloud menjadi nilai tambah."
+        ],
+        en: [
+          "In-depth experience with Google Cloud Platform (GCP) or similar cloud providers.",
+          "Understanding Nginx reverse proxy, firewall configuration, and DDoS mitigation.",
+          "Proficiency in managing Docker container orchestration.",
+          "Cloud security certification is a plus."
+        ]
+      },
+      responsibilities: {
+        id: [
+          "Memantau kesehatan server container dan meminimalkan downtime.",
+          "Mengonfigurasi skrip otomatisasi deployment dan pipa CI/CD.",
+          "Melakukan audit rutin bersama divisi keamanan terhadap database.",
+          "Mengoptimalkan biaya server secara cerdas."
+        ],
+        en: [
+          "Monitor container server health and minimize downtime.",
+          "Configure deployment automation scripts and CI/CD pipelines.",
+          "Conduct regular audits with the security division on databases.",
+          "Optimally manage server infrastructure budget."
+        ]
+      },
+      active: true,
+      created_at: "2026-07-01T08:30:00Z"
+    },
+    {
+      id: "job-3",
+      title: { id: "Lead Creative Designer (4&6 Studio)", en: "Lead Creative Designer (4&6 Studio)" },
+      department: { id: "Desain & Media Kreatif", en: "Design & Creative Media" },
+      division: "4&6 Studio",
+      location: { id: "Jakarta Selatan (On-site)", en: "South Jakarta (On-site)" },
+      type: "Full-time",
+      experience: { id: "Minimal 3 Tahun", en: "Minimum 3 Years" },
+      salary: { id: "Rp 12.000.000 - Rp 18.000.000", en: "IDR 12,000,000 - IDR 18,000,000" },
+      description: { 
+        id: "Memimpin arah visual, branding digital, dan desain antarmuka interaktif yang indah di bawah naungan 4&6 Studio.", 
+        en: "Lead visual direction, digital branding, and beautiful interactive interface designs under the banner of 4&6 Studio." 
+      },
+      requirements: {
+        id: [
+          "Portofolio desain luar biasa yang menunjukkan selera visual tinggi.",
+          "Mahir menggunakan Figma, Adobe Creative Suite, dan tools ilustrasi.",
+          "Memahami prinsip tipografi, tata letak, warna, dan gerak interaktif.",
+          "Kemampuan bekerja dalam tenggat waktu yang ketat secara kolaboratif."
+        ],
+        en: [
+          "Exceptional design portfolio demonstrating high visual taste.",
+          "Proficient in Figma, Adobe Creative Suite, and illustration tools.",
+          "Understanding typography, layouts, colors, and motion physics.",
+          "Ability to work under tight deadlines collaboratively."
+        ]
+      },
+      responsibilities: {
+        id: [
+          "Menciptakan aset desain premium untuk klien eksternal maupun internal.",
+          "Merancang mockup antarmuka interaktif UI/UX untuk aplikasi mobile.",
+          "Menjaga konsistensi identitas branding PT Fas Technology Solutions.",
+          "Mentransfer ide kreatif abstrak menjadi visual yang memukau."
+        ],
+        en: [
+          "Create premium design assets for external and internal clients.",
+          "Design interactive UI/UX interface mockups for mobile apps.",
+          "Maintain branding identity consistency of PT Fas Technology Solutions.",
+          "Translate abstract creative ideas into stunning visuals."
+        ]
+      },
+      active: true,
+      created_at: "2026-07-02T01:00:00Z"
+    }
+  ],
+  applications: [
+    {
+      id: "app-1",
+      job_id: "job-1",
+      job_title: "Senior Full-Stack Engineer (GovTech)",
+      name: "Andhika Pratama",
+      email: "andhika.p@gmail.com",
+      phone: "+62 821 9980 1234",
+      linkedin_url: "https://linkedin.com/in/andhika-pratama-eng",
+      portfolio_url: "https://andhika.dev",
+      cover_letter: "Saya sangat tertarik memimpin digitalisasi sektor publik bersama HEDRA PT Fas Technology Solutions. Saya memiliki pengalaman 5 tahun dalam React, Node.js, dan arsitektur database publik.",
+      status: "interview",
+      created_at: "2026-07-01T14:22:00Z"
     }
   ]
 };
@@ -637,8 +1003,33 @@ class DBManager {
       if (fs.existsSync(DB_PATH)) {
         const fileContent = fs.readFileSync(DB_PATH, "utf-8");
         this.data = JSON.parse(fileContent);
+        
+        let needsSave = false;
+        if (!this.data.settings) {
+          this.data.settings = { ...initialDB.settings };
+          needsSave = true;
+        } else {
+          if (!this.data.settings.registrar_api_key || this.data.settings.registrar_api_key === "" || this.data.settings.registrar_api_key === "rsl_live_fastech_secret_key_prod") {
+            this.data.settings.registrar_base_url = "https://api.fas.co.id/v1";
+            this.data.settings.registrar_api_key = "rsl_live_3FUq0WFtVjo5dQxOYXd8juJX7L0r13Ra";
+            this.data.settings.registrar_handle_prefix = "fash";
+            needsSave = true;
+          }
+        }
         if (!this.data.activityLogs) {
           this.data.activityLogs = [...initialDB.activityLogs];
+          needsSave = true;
+        }
+        if (!this.data.jobs) {
+          this.data.jobs = [...initialDB.jobs];
+          needsSave = true;
+        }
+        if (!this.data.applications) {
+          this.data.applications = [...initialDB.applications];
+          needsSave = true;
+        }
+        
+        if (needsSave) {
           this.save();
         }
       } else {

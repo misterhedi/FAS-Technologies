@@ -17,7 +17,8 @@ import {
   Building,
   Mail,
   MapPin,
-  Lock
+  Lock,
+  Key
 } from "lucide-react";
 
 interface GatewaySettingsProps {
@@ -31,17 +32,22 @@ export default function GatewaySettings({ lang }: GatewaySettingsProps) {
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   // Active Settings Sub-Tab
-  const [activeSubTab, setActiveSubTab] = useState<"company" | "payment" | "whatsapp">("company");
+  const [activeSubTab, setActiveSubTab] = useState<"company" | "payment" | "whatsapp" | "registrar">("company");
 
   // State values for Settings
-  const [logoText, setLogoText] = useState("PT FAS Technologies");
+  const [logoText, setLogoText] = useState("PT Fas Technology Solutions");
   const [contactEmail, setContactEmail] = useState("info@fastechnologies.co.id");
   const [contactPhone, setContactPhone] = useState("+62 811-1234-5678");
-  const [officeAddress, setOfficeAddress] = useState("Menara FAS, Lt. 18, Jl. HR Rasuna Said, Jakarta Selatan, Indonesia");
+  const [officeAddress, setOfficeAddress] = useState("Menara Fas, Lt. 18, Jl. HR Rasuna Said, Jakarta Selatan, Indonesia");
   const [socialTwitter, setSocialTwitter] = useState("fastechnologies");
   const [socialLinkedin, setSocialLinkedin] = useState("fas-technologies");
-  const [metaTitle, setMetaTitle] = useState("PT FAS Technologies - Trusted GovTech & Software Engineering Solutions");
+  const [metaTitle, setMetaTitle] = useState("PT Fas Technology Solutions - Trusted GovTech & Software Engineering Solutions");
   const [metaDescription, setMetaDescription] = useState("");
+
+  // WHMCS Registrar Settings State
+  const [registrarBaseUrl, setRegistrarBaseUrl] = useState("https://api.fas.co.id/v1");
+  const [registrarApiKey, setRegistrarApiKey] = useState("");
+  const [registrarHandlePrefix, setRegistrarHandlePrefix] = useState("fash");
 
   // Payment Gateways
   const [duitkuEnabled, setDuitkuEnabled] = useState(false);
@@ -56,7 +62,7 @@ export default function GatewaySettings({ lang }: GatewaySettingsProps) {
   const [bankTransferEnabled, setBankTransferEnabled] = useState(true);
   const [bankTransferName, setBankTransferName] = useState("Bank Mandiri");
   const [bankTransferAccount, setBankTransferAccount] = useState("123-00-1122334-5");
-  const [bankTransferHolder, setBankTransferHolder] = useState("PT FAS Technologies");
+  const [bankTransferHolder, setBankTransferHolder] = useState("PT Fas Technology Solutions");
 
   const [danaEnabled, setDanaEnabled] = useState(true);
   const [danaPhone, setDanaPhone] = useState("+62 812-3456-7890");
@@ -78,7 +84,7 @@ export default function GatewaySettings({ lang }: GatewaySettingsProps) {
       if (res.ok) {
         const data = await res.json();
         if (data) {
-          setLogoText(data.logo_text || "PT FAS Technologies");
+          setLogoText(data.logo_text || "PT Fas Technology Solutions");
           setContactEmail(data.contact_email || "info@fastechnologies.co.id");
           setContactPhone(data.contact_phone || "+62 811-1234-5678");
           setOfficeAddress(data.office_address || "");
@@ -100,7 +106,7 @@ export default function GatewaySettings({ lang }: GatewaySettingsProps) {
           setBankTransferEnabled(data.bank_transfer_enabled !== false);
           setBankTransferName(data.bank_transfer_name || "Bank Mandiri");
           setBankTransferAccount(data.bank_transfer_account || "123-00-1122334-5");
-          setBankTransferHolder(data.bank_transfer_holder || "PT FAS Technologies");
+          setBankTransferHolder(data.bank_transfer_holder || "PT Fas Technology Solutions");
 
           setDanaEnabled(data.dana_enabled !== false);
           setDanaPhone(data.dana_phone || "+62 812-3456-7890");
@@ -113,6 +119,11 @@ export default function GatewaySettings({ lang }: GatewaySettingsProps) {
           setWhatsappPhone(data.whatsapp_phone || "");
           setWhatsappStatus(data.whatsapp_status || "disconnected");
           setWhatsappQr(data.whatsapp_qr || "");
+
+          // WHMCS Registrar States
+          setRegistrarBaseUrl(data.registrar_base_url || "https://api.fas.co.id/v1");
+          setRegistrarApiKey(data.registrar_api_key || "");
+          setRegistrarHandlePrefix(data.registrar_handle_prefix || "fash");
         }
       }
     } catch (err) {
@@ -188,7 +199,12 @@ export default function GatewaySettings({ lang }: GatewaySettingsProps) {
       // WhatsApp Gateway
       whatsapp_enabled: whatsappEnabled,
       whatsapp_phone: whatsappPhone,
-      whatsapp_status: whatsappStatus
+      whatsapp_status: whatsappStatus,
+
+      // WHMCS Registrar Settings
+      registrar_base_url: registrarBaseUrl,
+      registrar_api_key: registrarApiKey,
+      registrar_handle_prefix: registrarHandlePrefix
     };
 
     try {
@@ -314,6 +330,17 @@ export default function GatewaySettings({ lang }: GatewaySettingsProps) {
             }`}
           >
             {lang === "id" ? "WhatsApp Gateway" : "WhatsApp Gateway"}
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveSubTab("registrar")}
+            className={`px-3.5 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+              activeSubTab === "registrar" 
+                ? "bg-white text-brand-dark shadow-sm border border-blue-50" 
+                : "text-gray-500 hover:text-brand-dark"
+            }`}
+          >
+            {lang === "id" ? "WHMCS Registrar" : "WHMCS Registrar"}
           </button>
         </div>
       </div>
@@ -864,7 +891,7 @@ export default function GatewaySettings({ lang }: GatewaySettingsProps) {
                   <div className="bg-brand-light/30 border border-blue-100 rounded-2xl p-4 flex items-start gap-3 text-xs text-brand-navy leading-normal">
                     <Info className="w-5 h-5 text-brand-accent shrink-0 mt-0.5" />
                     <div className="space-y-1">
-                      <p className="font-extrabold text-brand-dark">How web-whatsapp.js integration works under PT FAS Technologies:</p>
+                      <p className="font-extrabold text-brand-dark">How web-whatsapp.js integration works under PT Fas Technology Solutions:</p>
                       <p className="text-gray-500">
                         The backend utilizes the popular <strong className="font-semibold">whatsapp-web.js</strong> library which acts as a lightweight injection layer inside a headless Google Chrome/Puppeteer session. 
                         It allows secure automation without paying for official expensive Business API accounts. All messages are encrypted directly.
@@ -874,6 +901,82 @@ export default function GatewaySettings({ lang }: GatewaySettingsProps) {
 
                 </div>
               )}
+            </div>
+          </div>
+        )}
+
+        {/* SUB-TAB: WHMCS REGISTRAR */}
+        {activeSubTab === "registrar" && (
+          <div className="space-y-5 animate-fadeIn">
+            <div className="bg-white border border-blue-100 rounded-3xl p-6 space-y-5 shadow-sm">
+              <div className="flex items-center gap-2 border-b border-blue-50 pb-3">
+                <Shield className="w-5 h-5 text-brand-accent" />
+                <h4 className="font-display font-extrabold text-sm sm:text-base text-brand-dark">
+                  {lang === "id" ? "Konfigurasi Modul Registrar WHMCS" : "WHMCS Registrar Module API Configuration"}
+                </h4>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="space-y-1.5">
+                  <label className="font-bold text-gray-500">API Base URL</label>
+                  <input
+                    type="url"
+                    required
+                    placeholder="https://api.fas.co.id/v1"
+                    value={registrarBaseUrl}
+                    onChange={(e) => setRegistrarBaseUrl(e.target.value)}
+                    className="w-full px-4 py-2.5 rounded-xl border border-blue-100 focus:outline-none focus:border-brand-accent bg-white"
+                  />
+                  <p className="text-[11px] text-gray-400">URL dasar API backend reseller (biasanya berakhiran /v1)</p>
+                </div>
+
+                <div className="space-y-1.5">
+                  <label className="font-bold text-gray-500">Contact Handle Prefix</label>
+                  <input
+                    type="text"
+                    required
+                    placeholder="fash"
+                    value={registrarHandlePrefix}
+                    onChange={(e) => setRegistrarHandlePrefix(e.target.value)}
+                    className="w-full px-4 py-2.5 rounded-xl border border-blue-100 focus:outline-none focus:border-brand-accent bg-white"
+                  />
+                  <p className="text-[11px] text-gray-400">Prefix unik per instalasi WHMCS untuk mencegah tabrakan ID handle</p>
+                </div>
+              </div>
+
+              <div className="space-y-1.5">
+                <label className="font-bold text-gray-500">API Access Token (rsl_live_...)</label>
+                <div className="relative">
+                  <input
+                    type="password"
+                    required
+                    placeholder="rsl_live_..."
+                    value={registrarApiKey}
+                    onChange={(e) => setRegistrarApiKey(e.target.value)}
+                    className="w-full px-4 py-2.5 pr-10 rounded-xl border border-blue-100 focus:outline-none focus:border-brand-accent bg-white font-mono"
+                  />
+                  <div className="absolute inset-y-0 right-3 flex items-center pointer-events-none">
+                    <Key className="w-4 h-4 text-gray-400" />
+                  </div>
+                </div>
+                <p className="text-[11px] text-gray-400">Token API rahasia yang diperoleh dari portal reseller registrar Anda</p>
+              </div>
+            </div>
+
+            {/* Instruction Card */}
+            <div className="bg-brand-light/30 border border-blue-100 rounded-3xl p-6 flex gap-4 text-xs leading-relaxed text-brand-navy">
+              <Info className="w-6 h-6 text-brand-accent shrink-0 mt-0.5" />
+              <div className="space-y-2">
+                <h5 className="font-extrabold text-brand-dark text-sm">Petunjuk Penyiapan Klien / Client Integration</h5>
+                <p className="text-gray-500">
+                  Untuk mendeploy konfigurasi ini ke server WHMCS Anda, pastikan Anda mengisi nilai-nilai ini di tab <strong>Setup &gt; Products/Services &gt; Domain Registrars &gt; FasHosting</strong>.
+                </p>
+                <ul className="list-disc pl-5 text-gray-500 space-y-1">
+                  <li><strong>API Base URL</strong> dikirimkan via parameter request di WHMCS.</li>
+                  <li><strong>Contact Handle Prefix</strong> melayani pembuatan ID kontak (handle_id) deterministik seperti <code>prefix_nama_hash</code>.</li>
+                  <li>Sistem akan melakukan <strong>Quote Check</strong> secara otomatis sebelum meluncurkan pendaftaran atau perpanjangan domain untuk mencocokkan harga.</li>
+                </ul>
+              </div>
             </div>
           </div>
         )}

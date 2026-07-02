@@ -212,15 +212,15 @@ export default function BlogFront({ lang }: BlogFrontProps) {
               <div className="text-center space-y-4 max-w-3xl mx-auto">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-100 text-xs font-semibold text-brand-navy">
                   <BookOpen className="w-3.5 h-3.5 text-brand-accent" />
-                  <span>{lang === "id" ? "Portal Publikasi FAS" : "FAS Publishing Portal"}</span>
+                  <span>{lang === "id" ? "Portal Publikasi Fas" : "Fas Publishing Portal"}</span>
                 </div>
                 <h1 className="font-display text-4xl sm:text-5xl font-extrabold text-brand-dark tracking-tight">
                   {lang === "id" ? "Wawasan Teknologi & Inovasi" : "Tech Insights & Innovation Blog"}
                 </h1>
                 <p className="text-sm sm:text-base text-gray-500 max-w-xl mx-auto">
                   {lang === "id" 
-                    ? "Artikel edukatif, panduan arsitektur sistem cerdas, GovTech, keamanan siber, dan kabar terbaru dari PT FAS Technologies."
-                    : "Educational resources, smart systems blueprints, GovTech innovations, cybersecurity updates, and the latest news from PT FAS Technologies."}
+                    ? "Artikel edukatif, panduan arsitektur sistem cerdas, GovTech, keamanan siber, dan kabar terbaru dari PT Fas Technology Solutions."
+                    : "Educational resources, smart systems blueprints, GovTech innovations, cybersecurity updates, and the latest news from PT Fas Technology Solutions."}
                 </p>
               </div>
 
@@ -388,7 +388,7 @@ export default function BlogFront({ lang }: BlogFrontProps) {
                     <div className="absolute top-0 right-0 w-32 h-32 bg-brand-accent/5 rounded-full blur-2xl"></div>
                     <div className="relative z-10 space-y-4">
                       <h4 className="font-display font-extrabold text-lg text-white">
-                        {lang === "id" ? "Langganan Buletin FAS" : "Subscribe to FAS Journal"}
+                        {lang === "id" ? "Langganan Buletin Fas" : "Subscribe to Fas Journal"}
                       </h4>
                       <p className="text-xs text-gray-400 leading-relaxed">
                         {lang === "id" 
@@ -646,11 +646,11 @@ export default function BlogFront({ lang }: BlogFrontProps) {
 
                 {/* Right Rail Details */}
                 <div className="lg:col-span-4 space-y-8">
-                  {/* About PT FAS Widget */}
+                  {/* About PT Fas Technology Solutions Widget */}
                   <div className="bg-brand-dark text-white rounded-3xl p-6 shadow-xl border border-brand-navy">
                     <h4 className="font-display font-extrabold text-sm text-white uppercase tracking-wider mb-4 flex items-center gap-2">
                       <Globe className="w-4 h-4 text-brand-accent" />
-                      <span>{lang === "id" ? "FAS Technologies" : "FAS Technologies"}</span>
+                      <span>{lang === "id" ? "Fas Technology Solutions" : "Fas Technology Solutions"}</span>
                     </h4>
                     <p className="text-xs text-gray-400 leading-relaxed">
                       {lang === "id" 
